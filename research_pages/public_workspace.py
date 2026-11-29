@@ -83,17 +83,17 @@ def render_page(page,d):
     elif page=='Behavioral Insights':
         heading('Behavioral Insights','Sixteen dimensions and twelve research questions.')
         metrics([('Dimensions',16),('Field-level known signals',d['known_signals']),('Assigned signals',d['assigned_signals']),('Questions',12)])
-        st.subheader('Project research questions and findings')
-        st.caption('Select any question to view findings, supporting counts and research gaps.')
-        states=sorted({q['status'] for q in d['questions']}); selected=st.multiselect('Support status',states,default=states)
-        for q in d['questions']:
-            if q['status'] in selected: render_question(q,themes)
         st.subheader('Behavioral field coverage')
         rows=[{'Dimension':label(f),'Original known':v['ORIGINAL_FIELD']['known'],'Original assigned':v['ORIGINAL_FIELD']['assigned'],'Secondary known':v['SECONDARY_PARAPHRASE']['known'],'Secondary assigned':v['SECONDARY_PARAPHRASE']['assigned']} for f,v in dims.items()]
         fig=px.bar(pd.DataFrame(rows).sort_values('Original assigned'),x=['Original assigned','Secondary assigned'],y='Dimension',orientation='h',color_discrete_sequence=[TEAL,'#BCDCD8']);chart(fig,560);table(rows,list(rows[0]))
         st.caption('Advocacy includes negative recommendations contrary to its original positive-only definition; not a positive advocacy metric.')
         st.subheader('Which project question does each field address?')
         table([{'Field':label(k),'Project question':QUESTIONS[FIELD_QUESTIONS[k]] if k in FIELD_QUESTIONS else 'Supporting behavioral context'} for k in dims],['Field','Project question'])
+        st.subheader('Project research questions and findings')
+        st.caption('Select any question to view findings, supporting counts and research gaps.')
+        states=sorted({q['status'] for q in d['questions']}); selected=st.multiselect('Support status',states,default=states)
+        for q in d['questions']:
+            if q['status'] in selected: render_question(q,themes)
         st.subheader('Cross-cutting hypotheses')
         for h in d['hypotheses']:
             with st.expander(h['hypothesis']): st.caption(refs(h['theme_ids']));st.write(h['validation_needed'])
