@@ -313,7 +313,7 @@ with st.sidebar:
         )
 
         st.button(
-            destination,
+            "Behavioral Insights / Research Question" if destination == "Behavioral Insights" else destination,
             key=f"nav_{icon}",
             icon=f":material/{icon}:",
             type=(

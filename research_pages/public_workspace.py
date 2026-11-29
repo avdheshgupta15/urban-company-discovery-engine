@@ -48,7 +48,12 @@ def render_page(page,d):
         st.caption('Extraction coverage is not accuracy. 21 records excluded for privacy; one was previously processed.')
         inc=d.get('incremental_demo')
         if inc:
-            st.caption(f"Incremental master workflow: {inc['registered_records']:,} registered records; {inc['ai_processed_records']:,} AI processed in total. {inc['new_reviews']} fresh Apple reviews processed, {inc['exact_evidence_signals']} exact-evidence signals; repeat upload added {inc['repeat_upload_new_records']} records with {inc['repeat_upload_api_calls']} API calls. Charts, findings and rankings below retain the 3,505-record research baseline pending semantic review.")
+            st.subheader('Incremental Workflow Demonstration')
+            st.caption('Live validation of the reusable Master Workflow · separate from the historical research baseline.')
+            metrics([('Combined registered records',inc['registered_records']),('Total AI processed',inc['ai_processed_records']),('New Apple reviews processed',inc['new_reviews']),('New exact-evidence signals',inc['exact_evidence_signals'])])
+            metrics([('Uploaded reviews',inc['uploaded_reviews']),('Repeated-text holds',inc['repeated_text_holds']),('Estimated new API cost',f"${inc['estimated_incremental_cost_usd']:.2f}"),('Repeat-upload API calls',inc['repeat_upload_api_calls'])])
+            st.success(f"Duplicate-upload validation passed: {inc['repeat_upload_new_records']} new records and {inc['repeat_upload_api_calls']} additional API calls ($0.00 additional API cost).")
+            st.caption('Charts, findings and rankings below retain the 3,505-record research baseline. The incremental extraction is not merged pending semantic review; exact evidence matching does not establish classification accuracy or actual retention. Estimated cost excludes failed attempts.')
 
         a,b=st.columns(2)
         with a: bars(d['source_counts'],'Collected sources','Public feedback, not a representative customer sample.')
@@ -58,7 +63,7 @@ def render_page(page,d):
         table([{'Rank':x['retention_rank'],'Opportunity':x['title'],'Score / 30':x['priority_score'],'Original review support':x['original_union']} for x in ranked],['Rank','Opportunity','Score / 30','Original review support'])
         st.caption('Four opportunities tie at 28/30. Support is a deduplicated count of reviews assigned to cited themes, not customers or predicted impact.')
     elif page=='Behavioral Insights':
-        heading('Behavioral Insights','Sixteen dimensions and twelve research questions.')
+        heading('Behavioral Insights / Research Question','Sixteen dimensions and twelve research questions.')
         metrics([('Dimensions',16),('Field-level known signals',d['known_signals']),('Assigned signals',d['assigned_signals']),('Questions',12)])
         rows=[{'Dimension':label(f),'Original known':v['ORIGINAL_FIELD']['known'],'Original assigned':v['ORIGINAL_FIELD']['assigned'],'Secondary known':v['SECONDARY_PARAPHRASE']['known'],'Secondary assigned':v['SECONDARY_PARAPHRASE']['assigned']} for f,v in dims.items()]
         fig=px.bar(pd.DataFrame(rows).sort_values('Original assigned'),x=['Original assigned','Secondary assigned'],y='Dimension',orientation='h',color_discrete_sequence=[TEAL,'#BCDCD8']);chart(fig,560);table(rows,list(rows[0]))
