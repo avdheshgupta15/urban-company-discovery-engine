@@ -40,12 +40,16 @@ st.markdown("""
 .block-container {
     padding-top: 4.5rem;
     padding-bottom: 2rem;
-    max-width: 1600px;
+    max-width: none;
+    width: 100%;
+    box-sizing: border-box;
+    padding-left: clamp(1rem, 3vw, 3rem);
+    padding-right: clamp(1rem, 3vw, 3rem);
 }
 
 [data-testid="stSidebar"] {
     background-color: #15323B;
-    min-width: 285px;
+    /* Native Streamlit sizing allows the sidebar to collapse fully. */
 }
 
 [data-testid="stSidebar"] h1,
@@ -212,6 +216,38 @@ h1, h2, h3 {
     font-size: 14px;
     margin-bottom: 24px;
     line-height: 1.6;
+}
+
+/* Responsive KPI cards: reflow according to available main-content width. */
+.uc-metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr));
+    gap: 1rem;
+    width: 100%;
+}
+.uc-metric-card {
+    background: #FFFFFF;
+    border: 1px solid #DFE7EA;
+    border-radius: 12px;
+    padding: 18px;
+    min-height: 110px;
+    min-width: 0;
+    box-sizing: border-box;
+}
+.uc-metric-label {
+    color: #526B73;
+    font-size: 14px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+.uc-metric-value {
+    color: #087E79;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-top: 10px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
 }
 
 </style>

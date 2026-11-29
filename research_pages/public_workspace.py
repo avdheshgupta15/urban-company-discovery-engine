@@ -1,5 +1,6 @@
 """Standalone aggregate-only academic dashboard. No external data access."""
 import json
+from html import escape
 import pandas as pd
 import plotly.express as px
 import streamlit as st
@@ -17,7 +18,16 @@ def label(x): return str(x).replace('_',' ').capitalize()
 def percent(x): return 'N/A' if x is None else f'{x:.2%}'
 def table(rows,cols): st.dataframe(pd.DataFrame(rows).reindex(columns=cols),hide_index=True,use_container_width=True)
 def metrics(items):
-    for c,(name,value) in zip(st.columns(len(items)),items): c.metric(name,value if value is not None else 'N/A')
+    cards = []
+    for name, value in items:
+        shown = 'N/A' if value is None else f'{value:,}' if isinstance(value, int) else str(value)
+        cards.append(
+            '<div class="uc-metric-card">'
+            f'<div class="uc-metric-label">{escape(str(name))}</div>'
+            f'<div class="uc-metric-value">{escape(shown)}</div>'
+            '</div>'
+        )
+    st.html('<div class="uc-metric-grid">' + ''.join(cards) + '</div>')
 def heading(title,desc):
     st.markdown('<div class="eyebrow">Urban Company · Consumer Growth Research</div>',unsafe_allow_html=True)
     st.title(title); st.caption(desc)
