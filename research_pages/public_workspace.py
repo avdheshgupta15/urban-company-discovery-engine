@@ -38,6 +38,33 @@ def chart(fig,height=320):
 def bars(values,title='',footer=''):
     render_progress_chart(values,title=title,footer=footer)
 
+
+QUESTIONS = {'RQ01': 'What do customers expect once a booking is complete?', 'RQ02': 'How do customers decide that a home service is needed?', 'RQ03': 'When do customers need a home service again?', 'RQ04': 'Who or what do customers turn to when they need the same kind of service again, or a different one?', 'RQ05': 'How do customers describe why they booked again?', 'RQ06': 'How do customers describe why they did not book again?', 'RQ07': 'What do customers do outside the app: local providers, neighbours, family, WhatsApp groups?', 'RQ08': 'What separates customers who return from customers who do not, in their own accounts?', 'RQ09': 'How do these patterns differ by service category and city?', 'RQ10': 'How do these patterns differ by household type and how the customer first found Urban Company?', 'RQ11': 'What unmet needs emerge consistently across conversations?', 'RQ12': 'How do we account for public-review bias and silent non-returners?'}
+FIELD_QUESTIONS = {'post_service_expectation': 'RQ01', 'need_trigger': 'RQ02', 'need_timing': 'RQ03', 'next_service': 'RQ04', 'repeat_reason': 'RQ05', 'repeat_barrier': 'RQ06', 'alternative_provider': 'RQ07', 'off_app_behavior': 'RQ07', 'repeat_status': 'RQ08', 'previous_service': 'RQ09', 'household_type': 'RQ10', 'acquisition_channel': 'RQ10', 'unmet_need': 'RQ11'}
+
+def field_question(field):
+    qid=FIELD_QUESTIONS.get(field)
+    return label(field) + (' — '+QUESTIONS[qid] if qid else '')
+
+def render_question(q, themes):
+    lookup={t['theme_id']:t for t in themes}
+    with st.expander(q['id']+' · '+QUESTIONS[q['id']], expanded=False):
+        st.caption(q['title']+' · '+label(q['status']))
+        if not q['findings']:
+            st.info('No retained theme-linked findings for this question. See the research gap and next research below.')
+        for i,f in enumerate(q['findings'],1):
+            st.markdown(f"**Finding {i}.** {f['statement']}")
+            evidence=[]
+            for tid in f['theme_ids']:
+                t=lookup[tid]
+                evidence.append({'Theme':t['title'],'Original reviews':t['original'],'Secondary observations':t['secondary'],'Reference':tid})
+            if evidence:
+                table(evidence,['Theme','Original reviews','Secondary observations','Reference'])
+            st.caption('Interpretation limit: '+f['limit'])
+        st.caption('Counts are per theme; they may overlap. Blank counts are suppressed or unavailable. Findings are exploratory, not verified customer behavior.')
+        st.write('**Research gap:** '+q['gap'])
+        st.write('**Next research:** '+q['next_research'])
+
 def render_page(page,d):
     themes=d['themes']; names={t['theme_id']:t['title'] for t in themes}; ops=d['opportunities']; ranked=sorted((o for o in ops if o['retention_rank'] is not None),key=lambda o:o['retention_rank']); dims=d['dimensions']
     def refs(keys): return ', '.join(names.get(k,k) for k in keys)
@@ -56,16 +83,17 @@ def render_page(page,d):
     elif page=='Behavioral Insights':
         heading('Behavioral Insights','Sixteen dimensions and twelve research questions.')
         metrics([('Dimensions',16),('Field-level known signals',d['known_signals']),('Assigned signals',d['assigned_signals']),('Questions',12)])
+        st.subheader('Project research questions and findings')
+        st.caption('Select any question to view findings, supporting counts and research gaps.')
+        states=sorted({q['status'] for q in d['questions']}); selected=st.multiselect('Support status',states,default=states)
+        for q in d['questions']:
+            if q['status'] in selected: render_question(q,themes)
+        st.subheader('Behavioral field coverage')
         rows=[{'Dimension':label(f),'Original known':v['ORIGINAL_FIELD']['known'],'Original assigned':v['ORIGINAL_FIELD']['assigned'],'Secondary known':v['SECONDARY_PARAPHRASE']['known'],'Secondary assigned':v['SECONDARY_PARAPHRASE']['assigned']} for f,v in dims.items()]
         fig=px.bar(pd.DataFrame(rows).sort_values('Original assigned'),x=['Original assigned','Secondary assigned'],y='Dimension',orientation='h',color_discrete_sequence=[TEAL,'#BCDCD8']);chart(fig,560);table(rows,list(rows[0]))
         st.caption('Advocacy includes negative recommendations contrary to its original positive-only definition; not a positive advocacy metric.')
-        st.subheader('Research questions'); states=sorted({q['status'] for q in d['questions']}); selected=st.multiselect('Support status',states,default=states)
-        for q in d['questions']:
-            if q['status'] not in selected: continue
-            with st.expander(f"{q['id']} · {q['title']} — {label(q['status'])}"):
-                for f in q['findings']:
-                    st.write(f['statement']);st.caption('Themes: '+refs(f['theme_ids']));st.caption(f['limit'])
-                st.write('**Research gap:** '+q['gap']);st.write('**Next research:** '+q['next_research'])
+        st.subheader('Which project question does each field address?')
+        table([{'Field':label(k),'Project question':QUESTIONS[FIELD_QUESTIONS[k]] if k in FIELD_QUESTIONS else 'Supporting behavioral context'} for k in dims],['Field','Project question'])
         st.subheader('Cross-cutting hypotheses')
         for h in d['hypotheses']:
             with st.expander(h['hypothesis']): st.caption(refs(h['theme_ids']));st.write(h['validation_needed'])
@@ -73,7 +101,7 @@ def render_page(page,d):
         heading(page,'Aggregate evidence explorer · no raw customer text or review IDs.')
         metrics([('Populated inventory themes',d['populated_themes']),('Referenced themes shown',len(themes)),('Supporting records',d['theme_support_reviews']),('Group assignment',f"{d['assignment_coverage']:.2f}%")])
         st.info('Only referenced themes are displayed. Small counts below five are suppressed separately by evidence class; blanks do not mean zero.')
-        dim=st.selectbox('Dimension',['All']+sorted({t['dimension'] for t in themes}),format_func=label);query=st.text_input('Search themes').casefold()
+        dim=st.selectbox('Dimension',['All']+sorted({t['dimension'] for t in themes}),format_func=field_question);query=st.text_input('Search themes').casefold()
         rows=[{'Theme':t['title'],'Dimension':label(t['dimension']),'Original reviews':t['original'],'Secondary observations':t['secondary'],'Theme reference':t['theme_id']} for t in themes if (dim=='All' or t['dimension']==dim) and query in t['title'].casefold()]
         table(rows,['Theme','Dimension','Original reviews','Secondary observations','Theme reference'])
         st.caption('Counts can overlap across dimensions. Assignment completeness is not semantic accuracy.')
@@ -84,6 +112,9 @@ def render_page(page,d):
         bars(d['repeat_distribution'],'Reported repeat status — original field cohort','3,277 original reviews. Unknown is not churn.')
         table([{'Reported status':k,'Reviews':v,'Share of cohort':percent(v/d['field_cohort'])} for k,v in d['repeat_distribution'].items()],['Reported status','Reviews','Share of cohort'])
         st.subheader('Attribute coverage');table([{'Dimension':label(k),'Known original':dims[k]['ORIGINAL_FIELD']['known'],'Unknown original':d['field_cohort']-dims[k]['ORIGINAL_FIELD']['known']} for k in ['previous_service','household_type','acquisition_channel','provider_preference']],['Dimension','Known original','Unknown original']);st.info('City, household and acquisition comparisons are not established. Review-level reported timing does not verify distinct 90-day bookings.')
+        st.subheader('Project questions about customer segments')
+        for q in d['questions']:
+            if q['id'] in ('RQ08','RQ09','RQ10'): render_question(q,themes)
     elif page=='Opportunity Prioritization':
         heading(page,'Proposed experiments; no measured retention uplift.')
         metrics([('Opportunities',len(ops)),('Retention experiments',len(ranked)),('Research opportunities',len(ops)-len(ranked)),('Max score',30)])
@@ -101,6 +132,8 @@ def render_page(page,d):
     elif page=='Research Gaps & Biases':
         heading(page,'Interpretation boundaries and research priorities.')
         for x in d['limitations']: st.write('• '+x)
+        for q in d['questions']:
+            if q['id']=='RQ12': render_question(q,themes)
         st.subheader('Editorial and reference audit')
         for x in d['audit_notes']: st.write('• '+x)
         st.subheader('Next research');st.write('Obtain authorized booking telemetry and survey returners, silent non-returners and satisfied non-reviewers. Independently label a validation sample. Test proposed interventions before claiming impact.')
