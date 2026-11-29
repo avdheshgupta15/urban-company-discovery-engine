@@ -1,0 +1,595 @@
+{
+  "scope": "PUBLIC_AGGREGATE_ACADEMIC_PROTOTYPE",
+  "as_of": "2026-11-29",
+  "collected": 3505,
+  "processed": 87,
+  "exploratory": 86,
+  "privacy_hold": 1,
+  "not_processed": 3418,
+  "formal_eligible": 0,
+  "gate_on_hold": 3505,
+  "source_counts": {
+    "Google Play Store": 2400,
+    "Apple App Store": 984,
+    "Other sources (paraphrased, pending verification)": 121
+  },
+  "apple_screening": {
+    "Already processed": 87,
+    "Screened local candidates": 794,
+    "Further screening required": 103
+  },
+  "raw_coverage": {
+    "repeat_status": 7,
+    "previous_service": 22,
+    "previous_experience": 40,
+    "post_service_expectation": 20,
+    "need_trigger": 10,
+    "need_timing": 3,
+    "next_service": 2,
+    "alternative_provider": 7,
+    "repeat_reason": 0,
+    "repeat_barrier": 5,
+    "off_app_behavior": 4,
+    "household_type": 4,
+    "acquisition_channel": 1,
+    "unmet_need": 68,
+    "provider_preference": 3,
+    "advocacy": 8
+  },
+  "draft_coverage": {
+    "repeat_status": 9,
+    "previous_service": 21,
+    "previous_experience": 38,
+    "post_service_expectation": 13,
+    "need_trigger": 8,
+    "need_timing": 3,
+    "next_service": 1,
+    "alternative_provider": 7,
+    "repeat_reason": 0,
+    "repeat_barrier": 6,
+    "off_app_behavior": 4,
+    "household_type": 4,
+    "acquisition_channel": 1,
+    "unmet_need": 71,
+    "provider_preference": 2,
+    "advocacy": 5
+  },
+  "repeat_distribution": {
+    "unknown": 77,
+    "repeat_reported_timing_unknown": 7,
+    "non_repeat_intention": 2
+  },
+  "category_metadata": {
+    "Unknown": 86
+  },
+  "theme_counts": {
+    "candidates": 11,
+    "excerpts": 50,
+    "theme_review_pairs": 49,
+    "distinct_reviews": 43
+  },
+  "themes": [
+    {
+      "theme_id": "pricing_affordability",
+      "title": "Price predictability",
+      "description": "Explore itemized quotes, perceived affordability and membership value.",
+      "cited_reviews": 7,
+      "excerpts": 7
+    },
+    {
+      "theme_id": "service_availability_scheduling",
+      "title": "Scheduling reliability",
+      "description": "Explore slot reliability, cancellation handling and customer consent for rescheduling.",
+      "cited_reviews": 6,
+      "excerpts": 6
+    },
+    {
+      "theme_id": "customer_support_ai",
+      "title": "Human support access",
+      "description": "Explore escalation from automated support to a human agent.",
+      "cited_reviews": 5,
+      "excerpts": 5
+    },
+    {
+      "theme_id": "professional_quality_training",
+      "title": "Service quality and recovery",
+      "description": "Explore consistent delivery standards, training and timely corrective follow-up.",
+      "cited_reviews": 6,
+      "excerpts": 6
+    },
+    {
+      "theme_id": "app_usability_technical_issues",
+      "title": "App usability",
+      "description": "Explore navigation, performance, address management and checkout friction.",
+      "cited_reviews": 5,
+      "excerpts": 5
+    },
+    {
+      "theme_id": "service_scope_flexibility",
+      "title": "Service customization",
+      "description": "Explore flexible quantities, estimates and clearer service scope.",
+      "cited_reviews": 4,
+      "excerpts": 4
+    },
+    {
+      "theme_id": "worker_conditions_fairness",
+      "title": "Worker fairness",
+      "description": "Explore customer perceptions of provider welfare; allegations remain unverified.",
+      "cited_reviews": 4,
+      "excerpts": 4
+    },
+    {
+      "theme_id": "geographic_service_coverage",
+      "title": "Geographic coverage",
+      "description": "Explore availability constraints; geographic patterns are not established.",
+      "cited_reviews": 2,
+      "excerpts": 2
+    },
+    {
+      "theme_id": "repeat_usage_and_loyalty",
+      "title": "Loyalty and incentives",
+      "description": "Explore reliability, convenience and incentives as possible reasons for continued use.",
+      "cited_reviews": 4,
+      "excerpts": 4
+    },
+    {
+      "theme_id": "alternative_providers_off_app",
+      "title": "Alternative providers",
+      "description": "Explore local-provider preferences and alternative search; mention does not establish actual use.",
+      "cited_reviews": 4,
+      "excerpts": 5
+    },
+    {
+      "theme_id": "safety_security_concerns",
+      "title": "Safety and trust",
+      "description": "Investigate concerns and improve safeguards; individual claims remain unverified.",
+      "cited_reviews": 2,
+      "excerpts": 2
+    }
+  ],
+  "research_questions": [
+    {
+      "rq_id": "RQ01",
+      "title": "Post-completion expectations",
+      "status": "partial",
+      "answer": "Corrective follow-up and resolution of outstanding service issues are candidate aftercare needs; payment-stage concerns are separate.",
+      "theme_ids": [
+        "customer_support_ai",
+        "professional_quality_training",
+        "pricing_affordability",
+        "service_scope_flexibility"
+      ]
+    },
+    {
+      "rq_id": "RQ02",
+      "title": "Need triggers",
+      "status": "partial",
+      "answer": "Travel and relocation appear as contextual motivations; recurring trigger patterns are not established.",
+      "theme_ids": [
+        "service_availability_scheduling",
+        "service_scope_flexibility"
+      ]
+    },
+    {
+      "rq_id": "RQ03",
+      "title": "Need timing",
+      "status": "partial",
+      "answer": "Timing constraints appear in travel and slot-availability contexts; typical intervals are unknown.",
+      "theme_ids": [
+        "service_availability_scheduling"
+      ]
+    },
+    {
+      "rq_id": "RQ04",
+      "title": "Same-category subsequent service",
+      "status": "insufficient",
+      "answer": "Repeated service use is mentioned, but separate completed bookings and package redemptions cannot reliably be distinguished.",
+      "theme_ids": [
+        "repeat_usage_and_loyalty",
+        "service_availability_scheduling",
+        "pricing_affordability"
+      ]
+    },
+    {
+      "rq_id": "RQ05",
+      "title": "Cross-category subsequent service",
+      "status": "insufficient",
+      "answer": "Qualifying cross-category repeat is not established. InstaHelp is excluded as an anchor.",
+      "theme_ids": [
+        "service_scope_flexibility"
+      ]
+    },
+    {
+      "rq_id": "RQ06",
+      "title": "Reasons for returning",
+      "status": "partial",
+      "answer": "Reliability and convenience are potential reasons for returning; explicit links to separate completed bookings are sparse.",
+      "theme_ids": [
+        "repeat_usage_and_loyalty",
+        "professional_quality_training",
+        "service_availability_scheduling"
+      ]
+    },
+    {
+      "rq_id": "RQ07",
+      "title": "Reasons for not returning",
+      "status": "partial",
+      "answer": "Some explicit departure intentions appear alongside complaints; dissatisfaction alone does not establish non-return.",
+      "theme_ids": [
+        "pricing_affordability",
+        "customer_support_ai",
+        "service_availability_scheduling",
+        "professional_quality_training",
+        "app_usability_technical_issues"
+      ]
+    },
+    {
+      "rq_id": "RQ08",
+      "title": "Alternatives and off-app actions",
+      "status": "partial",
+      "answer": "Alternative mentions, stated preferences, solicitation and actual off-app actions are distinct signals. Completion is unclear.",
+      "theme_ids": [
+        "alternative_providers_off_app"
+      ]
+    },
+    {
+      "rq_id": "RQ09",
+      "title": "Returner vs non-returner",
+      "status": "insufficient",
+      "answer": "Verified returner and non-returner cohorts are unavailable.",
+      "theme_ids": [
+        "repeat_usage_and_loyalty",
+        "alternative_providers_off_app",
+        "customer_support_ai"
+      ]
+    },
+    {
+      "rq_id": "RQ10",
+      "title": "Segment differences",
+      "status": "insufficient",
+      "answer": "Reliable comparisons by category, city, household and acquisition channel are not supported.",
+      "theme_ids": [
+        "geographic_service_coverage",
+        "service_scope_flexibility",
+        "safety_security_concerns"
+      ]
+    },
+    {
+      "rq_id": "RQ11",
+      "title": "Recurring unmet needs",
+      "status": "supported",
+      "answer": "Candidate unmet needs include transparent prices, reliable scheduling, escalation, quality, usability, customization and safety.",
+      "theme_ids": [
+        "pricing_affordability",
+        "service_availability_scheduling",
+        "customer_support_ai",
+        "professional_quality_training",
+        "app_usability_technical_issues",
+        "service_scope_flexibility"
+      ]
+    },
+    {
+      "rq_id": "RQ12",
+      "title": "Sampling bias and silent non-returners",
+      "status": "supported",
+      "answer": "Single-source public feedback cannot capture silent non-returners. Use authorized transaction-linked cohorts and targeted interviews.",
+      "theme_ids": [
+        "alternative_providers_off_app",
+        "repeat_usage_and_loyalty"
+      ]
+    }
+  ],
+  "opportunities": [
+    {
+      "rank": 1,
+      "title": "Human support escalation",
+      "score": 30,
+      "cited_reviews": 5,
+      "theme_id": "customer_support_ai",
+      "track": "Retention experiment",
+      "experiment": "Test a faster human escalation route against the existing support experience.",
+      "guardrails": "Resolution time, resolution rate and support cost."
+    },
+    {
+      "rank": 2,
+      "title": "Pricing transparency",
+      "score": 26,
+      "cited_reviews": 7,
+      "theme_id": "pricing_affordability",
+      "track": "Retention experiment",
+      "experiment": "Test itemized upfront estimates and explicit charge confirmation.",
+      "guardrails": "Quote-to-final-price variance and margin."
+    },
+    {
+      "rank": 3,
+      "title": "Quality assurance",
+      "score": 24,
+      "cited_reviews": 6,
+      "theme_id": "professional_quality_training",
+      "track": "Retention experiment",
+      "experiment": "Test category-specific quality checks and service recovery.",
+      "guardrails": "Redo rate, complaints and provider quality."
+    },
+    {
+      "rank": 3,
+      "title": "Loyalty incentives",
+      "score": 24,
+      "cited_reviews": 11,
+      "theme_id": "repeat_usage_and_loyalty",
+      "track": "Retention experiment",
+      "experiment": "Test a transparent incentive within 90 days after an eligible completed anchor.",
+      "guardrails": "Incremental bookings, contribution margin and discount cost."
+    },
+    {
+      "rank": 3,
+      "title": "Scheduling reliability",
+      "score": 24,
+      "cited_reviews": 6,
+      "theme_id": "service_availability_scheduling",
+      "track": "Retention experiment",
+      "experiment": "Test backup assignment and consent-based rescheduling.",
+      "guardrails": "Fulfillment, cancellations and provider utilization."
+    },
+    {
+      "rank": 6,
+      "title": "Service customization",
+      "score": 22,
+      "cited_reviews": 4,
+      "theme_id": "service_scope_flexibility",
+      "track": "Retention experiment",
+      "experiment": "Test flexible cleaning quantities and clearer add-on scope.",
+      "guardrails": "Conversion, fulfillment and incremental margin."
+    },
+    {
+      "title": "Safety and security",
+      "track": "Safety priority",
+      "theme_id": "safety_security_concerns",
+      "experiment": "Investigate reported concerns, strengthen identity and team-size communication and provide safety escalation.",
+      "guardrails": "Safety incident handling and resolution; safeguards are not conditional on retention uplift."
+    },
+    {
+      "title": "Worker fairness",
+      "track": "Research / operations",
+      "theme_id": "worker_conditions_fairness",
+      "experiment": "Investigate provider conditions and seek direct provider feedback.",
+      "guardrails": "Provider welfare, earnings and service quality."
+    },
+    {
+      "title": "Geographic expansion",
+      "track": "Research / operations",
+      "theme_id": "geographic_service_coverage",
+      "experiment": "Validate unmet demand and operational supply before considering a market pilot.",
+      "guardrails": "Fulfillment, supply capacity and unit economics."
+    }
+  ],
+  "evaluation": {
+    "records": 20,
+    "fields": 320,
+    "tp": 26,
+    "fp": 12,
+    "fn": 3,
+    "tn": 279,
+    "precision": 0.6842105263157895,
+    "recall": 0.896551724137931,
+    "f1": 0.7761194029850746,
+    "presence_accuracy": 0.953125,
+    "by_dimension": [
+      {
+        "dimension": "repeat_status",
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "tn": 18,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "presence_accuracy": 0.95
+      },
+      {
+        "dimension": "previous_service",
+        "tp": 2,
+        "fp": 1,
+        "fn": 0,
+        "tn": 17,
+        "precision": 0.6666666666666666,
+        "recall": 1.0,
+        "f1": 0.8,
+        "presence_accuracy": 0.95
+      },
+      {
+        "dimension": "previous_experience",
+        "tp": 6,
+        "fp": 1,
+        "fn": 0,
+        "tn": 13,
+        "precision": 0.8571428571428571,
+        "recall": 1.0,
+        "f1": 0.9230769230769231,
+        "presence_accuracy": 0.95
+      },
+      {
+        "dimension": "post_service_expectation",
+        "tp": 0,
+        "fp": 3,
+        "fn": 2,
+        "tn": 15,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "presence_accuracy": 0.75
+      },
+      {
+        "dimension": "need_trigger",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 20,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "presence_accuracy": 1.0
+      },
+      {
+        "dimension": "need_timing",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 20,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "presence_accuracy": 1.0
+      },
+      {
+        "dimension": "next_service",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 20,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "presence_accuracy": 1.0
+      },
+      {
+        "dimension": "alternative_provider",
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 18,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "presence_accuracy": 1.0
+      },
+      {
+        "dimension": "repeat_reason",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 20,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "presence_accuracy": 1.0
+      },
+      {
+        "dimension": "repeat_barrier",
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "tn": 18,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "presence_accuracy": 0.95
+      },
+      {
+        "dimension": "off_app_behavior",
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "tn": 19,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "presence_accuracy": 0.95
+      },
+      {
+        "dimension": "household_type",
+        "tp": 0,
+        "fp": 2,
+        "fn": 0,
+        "tn": 18,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "presence_accuracy": 0.9
+      },
+      {
+        "dimension": "acquisition_channel",
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "tn": 19,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "presence_accuracy": 0.95
+      },
+      {
+        "dimension": "unmet_need",
+        "tp": 14,
+        "fp": 0,
+        "fn": 1,
+        "tn": 5,
+        "precision": 1.0,
+        "recall": 0.9333333333333333,
+        "f1": 0.9655172413793104,
+        "presence_accuracy": 0.95
+      },
+      {
+        "dimension": "provider_preference",
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "tn": 20,
+        "precision": null,
+        "recall": null,
+        "f1": null,
+        "presence_accuracy": 1.0
+      },
+      {
+        "dimension": "advocacy",
+        "tp": 0,
+        "fp": 1,
+        "fn": 0,
+        "tn": 19,
+        "precision": 0.0,
+        "recall": null,
+        "f1": 0.0,
+        "presence_accuracy": 0.95
+      }
+    ]
+  },
+  "benchmark": {
+    "version": "5.1",
+    "reviews": 30,
+    "fields_expected": 480,
+    "selected_checks_passed": 97,
+    "selected_checks_total": 100,
+    "exact_evidence_fields": 88,
+    "known_fields_checked": 88,
+    "generic_values": 0,
+    "batches_passed": 3,
+    "batches_total": 3,
+    "initial_tokens": 12623,
+    "reused_checkpoints": 3,
+    "rerun_api_calls": 0,
+    "regression_passed": 60,
+    "regression_total": 62,
+    "unseen_passed": 37,
+    "unseen_total": 38,
+    "remaining_failure_dimensions": [
+      "household_type",
+      "acquisition_channel",
+      "next_service"
+    ]
+  },
+  "limitations": [
+    "Only 87 of 3,505 collected records were historically processed; one is excluded from exploratory aggregates.",
+    "Underlying source-use clearance remains unverified; this package does not include original reviews or row-level evidence.",
+    "Public review samples are nonrepresentative; silent non-returners are not observed.",
+    "Repeat signals are self-reported, not verified 90-day booking outcomes. Unknown is not churn.",
+    "AI-assisted reference labels are not independent ground truth. Exact evidence matching is not semantic verification.",
+    "Metadata is sparse; no reliable segment-level retention comparisons.",
+    "All source records remain on the formal processing hold.",
+    "Opportunity scores are ordinal planning judgments, not measured effects.",
+    "The public dashboard is a static research snapshot, not a live extraction service."
+  ],
+  "confirmed_90_day_retention": false,
+  "independent_accuracy_evaluation_completed": false,
+  "source_use_clearance_unverified": true,
+  "semantic_accuracy_verified": false,
+  "underlying_source_public_reuse_approved": false
+}

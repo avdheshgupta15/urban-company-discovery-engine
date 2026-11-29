@@ -1,0 +1,314 @@
+import json
+from pathlib import Path
+
+import pandas as pd
+import plotly.express as px
+import streamlit as st
+from research_pages.chart_components import render_progress_chart
+
+# ==================================================
+# PAGE CONFIGURATION
+# ==================================================
+
+st.set_page_config(
+    page_title="Urban Company | AI Discovery Engine",
+    page_icon="🔎",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
+
+TEAL = "#087E79"
+SLATE = "#15323B"
+BACKGROUND = "#F2F5F7"
+WHITE = "#FFFFFF"
+
+# ==================================================
+# CUSTOM STYLING
+# ==================================================
+
+st.markdown("""
+<style>
+
+.stApp {
+    background-color: #F2F5F7;
+}
+
+[data-testid="stHeader"] {
+    background-color: #F2F5F7;
+}
+
+.block-container {
+    padding-top: 4.5rem;
+    padding-bottom: 2rem;
+    max-width: 1600px;
+}
+
+[data-testid="stSidebar"] {
+    background-color: #15323B;
+    min-width: 285px;
+}
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3,
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] span {
+    color: #FFFFFF;
+}
+
+[data-testid="stSidebar"] hr {
+    border-color: #36535D;
+    margin-top: 18px;
+    margin-bottom: 18px;
+}
+
+.brand-company {
+    color: #FFFFFF;
+    font-size: 26px;
+    font-weight: 750;
+    line-height: 1.2;
+}
+
+.brand-product {
+    color: #FFFFFF;
+    font-size: 18px;
+    font-weight: 600;
+    margin-top: 6px;
+}
+
+.brand-subtitle {
+    color: #AAC7CE;
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.sidebar-label {
+    color: #AAC7CE;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+[data-testid="stSidebar"] .stButton > button {
+    width: 100%;
+    min-height: 43px;
+    border-radius: 7px;
+    border: none;
+    justify-content: flex-start;
+    padding: 9px 12px;
+    font-size: 14px;
+    box-shadow: none;
+}
+
+[data-testid="stSidebar"]
+button[kind="secondary"] {
+    background-color: transparent;
+    color: #FFFFFF;
+}
+
+[data-testid="stSidebar"]
+button[kind="secondary"]:hover {
+    background-color: #254650;
+    color: #FFFFFF;
+}
+
+[data-testid="stSidebar"]
+button[kind="primary"] {
+    background-color: #087E79;
+    color: #FFFFFF;
+    border: none;
+}
+
+[data-testid="stSidebar"]
+button[kind="primary"]:hover {
+    background-color: #09938D;
+    color: #FFFFFF;
+}
+
+[data-testid="stSidebar"]
+button[kind="primary"] p {
+    font-weight: 650;
+}
+
+[data-testid="stSidebar"]
+[data-testid="stDownloadButton"] button {
+    border: 1px solid #547079;
+    background-color: transparent;
+    color: #FFFFFF;
+    border-radius: 7px;
+}
+
+[data-testid="stSidebar"]
+[data-testid="stDownloadButton"] button:hover {
+    background-color: #254650;
+}
+
+[data-testid="stMetric"] {
+    background-color: #FFFFFF;
+    border: 1px solid #DFE7EA;
+    padding: 20px;
+    border-radius: 12px;
+    min-height: 110px;
+}
+
+[data-testid="stMetricValue"] {
+    color: #087E79;
+    font-weight: 700;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #526B73;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"],
+[data-testid="stVerticalBlockBorderWrapper"] > div,
+[data-testid="stLayoutWrapper"] > div[data-testid="stVerticalBlockBorderWrapper"] {
+    border-radius: 12px;
+    background-color: #FFFFFF;
+}
+
+[data-testid="stVerticalBlock"] > div[data-testid="stContainer"] {
+    border-radius: 12px;
+}
+
+h1, h2, h3 {
+    color: #15323B;
+}
+
+.eyebrow {
+    color: #087E79;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+}
+
+.page-heading {
+    color: #15323B;
+    font-size: 40px;
+    font-weight: 750;
+    letter-spacing: -1px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.page-description {
+    color: #647C85;
+    font-size: 15px;
+    margin-bottom: 22px;
+}
+
+.research-notice {
+    background-color: #E5F1F0;
+    border-left: 4px solid #087E79;
+    border-radius: 5px;
+    padding: 16px 20px;
+    color: #254D53;
+    font-size: 14px;
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
+
+from research_pages.public_workspace import load_snapshot, render_page
+reports = load_snapshot(Path(__file__).resolve().parent / "data" / "aggregate_snapshot.json")
+
+NAVIGATION = {
+    "Overview": "dashboard",
+    "Behavioral Insights": "psychology",
+    "Emerging Themes": "layers",
+    "Customer Segmentation": "groups",
+    "Opportunity Prioritization": "track_changes",
+    "Evidence Explorer": "search",
+    "AI Evaluation": "verified_user",
+    "Research Gaps & Biases": "assignment"
+}
+
+if "active_page" not in st.session_state:
+    st.session_state.active_page = "Overview"
+
+if st.session_state.active_page not in NAVIGATION:
+    st.session_state.active_page = "Overview"
+
+
+def navigate_to(destination):
+    st.session_state.active_page = destination
+
+
+with st.sidebar:
+
+    st.markdown(
+        """
+        <div class="brand-company">
+            Urban Company
+        </div>
+        <div class="brand-product">
+            AI Discovery Engine
+        </div>
+        <div class="brand-subtitle">
+            CONSUMER GROWTH INTELLIGENCE · ACADEMIC DEMO
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+    st.divider()
+
+    st.markdown(
+        '<div class="sidebar-label">'
+        'RESEARCH WORKSPACE'
+        '</div>',
+        unsafe_allow_html=True
+    )
+
+    for destination, icon in NAVIGATION.items():
+
+        is_active = (
+            st.session_state.active_page
+            == destination
+        )
+
+        st.button(
+            destination,
+            key=f"nav_{icon}",
+            icon=f":material/{icon}:",
+            type=(
+                "primary"
+                if is_active
+                else "secondary"
+            ),
+            use_container_width=True,
+            on_click=navigate_to,
+            args=(destination,)
+        )
+
+    st.divider()
+
+    st.markdown(
+        '<div class="sidebar-label">'
+        'ENGINE CONFIGURATION'
+        '</div>',
+        unsafe_allow_html=True
+    )
+
+    st.markdown("**AI model:** GPT-4.1")
+    st.markdown("**Backend:** n8n")
+    st.markdown("**Frontend:** Streamlit")
+    st.caption("Pilot: V5 • Batch benchmark: V5.1")
+    st.caption("Public aggregate snapshot · No API requests")
+    st.caption("Unofficial student project; not affiliated with Urban Company.")
+    if st.button("Refresh snapshot", icon=":material/refresh:", use_container_width=True):
+        st.rerun()
+
+render_page(st.session_state.active_page, reports)
+st.download_button("Download aggregate research summary", json.dumps(reports, indent=2), file_name="UC_Public_Aggregate_Summary.json", mime="application/json")
+st.divider()
+st.caption("Urban Company | AI Discovery Engine · Graduation Project · Unofficial academic prototype · Exploratory Research · n8n + Streamlit")
