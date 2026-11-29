@@ -338,7 +338,7 @@ with st.sidebar:
     st.markdown("**AI model:** GPT-4.1")
     st.markdown("**Backend:** n8n")
     st.markdown("**Frontend:** Streamlit")
-    st.caption("Pilot: V5 • Batch benchmark: V5.1")
+    st.caption("Scale: V5.2 • Pilot benchmark: V5.1")
     st.caption("Public aggregate snapshot · No API requests")
     st.caption("Unofficial student project; not affiliated with Urban Company.")
     if st.button("Refresh snapshot", icon=":material/refresh:", use_container_width=True):

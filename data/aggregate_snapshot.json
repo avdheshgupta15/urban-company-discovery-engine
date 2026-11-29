@@ -1,367 +1,10 @@
 {
   "scope": "PUBLIC_AGGREGATE_ACADEMIC_PROTOTYPE",
-  "as_of": "2026-11-29",
-  "collected": 3505,
-  "processed": 87,
-  "exploratory": 86,
-  "privacy_hold": 1,
-  "not_processed": 3418,
-  "formal_eligible": 0,
-  "gate_on_hold": 3505,
   "source_counts": {
     "Google Play Store": 2400,
     "Apple App Store": 984,
     "Other sources (paraphrased, pending verification)": 121
   },
-  "apple_screening": {
-    "Already processed": 87,
-    "Screened local candidates": 794,
-    "Further screening required": 103
-  },
-  "raw_coverage": {
-    "repeat_status": 7,
-    "previous_service": 22,
-    "previous_experience": 40,
-    "post_service_expectation": 20,
-    "need_trigger": 10,
-    "need_timing": 3,
-    "next_service": 2,
-    "alternative_provider": 7,
-    "repeat_reason": 0,
-    "repeat_barrier": 5,
-    "off_app_behavior": 4,
-    "household_type": 4,
-    "acquisition_channel": 1,
-    "unmet_need": 68,
-    "provider_preference": 3,
-    "advocacy": 8
-  },
-  "draft_coverage": {
-    "repeat_status": 9,
-    "previous_service": 21,
-    "previous_experience": 38,
-    "post_service_expectation": 13,
-    "need_trigger": 8,
-    "need_timing": 3,
-    "next_service": 1,
-    "alternative_provider": 7,
-    "repeat_reason": 0,
-    "repeat_barrier": 6,
-    "off_app_behavior": 4,
-    "household_type": 4,
-    "acquisition_channel": 1,
-    "unmet_need": 71,
-    "provider_preference": 2,
-    "advocacy": 5
-  },
-  "repeat_distribution": {
-    "unknown": 77,
-    "repeat_reported_timing_unknown": 7,
-    "non_repeat_intention": 2
-  },
-  "category_metadata": {
-    "Unknown": 86
-  },
-  "theme_counts": {
-    "candidates": 11,
-    "excerpts": 50,
-    "theme_review_pairs": 49,
-    "distinct_reviews": 43
-  },
-  "themes": [
-    {
-      "theme_id": "pricing_affordability",
-      "title": "Price predictability",
-      "description": "Explore itemized quotes, perceived affordability and membership value.",
-      "cited_reviews": 7,
-      "excerpts": 7
-    },
-    {
-      "theme_id": "service_availability_scheduling",
-      "title": "Scheduling reliability",
-      "description": "Explore slot reliability, cancellation handling and customer consent for rescheduling.",
-      "cited_reviews": 6,
-      "excerpts": 6
-    },
-    {
-      "theme_id": "customer_support_ai",
-      "title": "Human support access",
-      "description": "Explore escalation from automated support to a human agent.",
-      "cited_reviews": 5,
-      "excerpts": 5
-    },
-    {
-      "theme_id": "professional_quality_training",
-      "title": "Service quality and recovery",
-      "description": "Explore consistent delivery standards, training and timely corrective follow-up.",
-      "cited_reviews": 6,
-      "excerpts": 6
-    },
-    {
-      "theme_id": "app_usability_technical_issues",
-      "title": "App usability",
-      "description": "Explore navigation, performance, address management and checkout friction.",
-      "cited_reviews": 5,
-      "excerpts": 5
-    },
-    {
-      "theme_id": "service_scope_flexibility",
-      "title": "Service customization",
-      "description": "Explore flexible quantities, estimates and clearer service scope.",
-      "cited_reviews": 4,
-      "excerpts": 4
-    },
-    {
-      "theme_id": "worker_conditions_fairness",
-      "title": "Worker fairness",
-      "description": "Explore customer perceptions of provider welfare; allegations remain unverified.",
-      "cited_reviews": 4,
-      "excerpts": 4
-    },
-    {
-      "theme_id": "geographic_service_coverage",
-      "title": "Geographic coverage",
-      "description": "Explore availability constraints; geographic patterns are not established.",
-      "cited_reviews": 2,
-      "excerpts": 2
-    },
-    {
-      "theme_id": "repeat_usage_and_loyalty",
-      "title": "Loyalty and incentives",
-      "description": "Explore reliability, convenience and incentives as possible reasons for continued use.",
-      "cited_reviews": 4,
-      "excerpts": 4
-    },
-    {
-      "theme_id": "alternative_providers_off_app",
-      "title": "Alternative providers",
-      "description": "Explore local-provider preferences and alternative search; mention does not establish actual use.",
-      "cited_reviews": 4,
-      "excerpts": 5
-    },
-    {
-      "theme_id": "safety_security_concerns",
-      "title": "Safety and trust",
-      "description": "Investigate concerns and improve safeguards; individual claims remain unverified.",
-      "cited_reviews": 2,
-      "excerpts": 2
-    }
-  ],
-  "research_questions": [
-    {
-      "rq_id": "RQ01",
-      "title": "Post-completion expectations",
-      "status": "partial",
-      "answer": "Corrective follow-up and resolution of outstanding service issues are candidate aftercare needs; payment-stage concerns are separate.",
-      "theme_ids": [
-        "customer_support_ai",
-        "professional_quality_training",
-        "pricing_affordability",
-        "service_scope_flexibility"
-      ]
-    },
-    {
-      "rq_id": "RQ02",
-      "title": "Need triggers",
-      "status": "partial",
-      "answer": "Travel and relocation appear as contextual motivations; recurring trigger patterns are not established.",
-      "theme_ids": [
-        "service_availability_scheduling",
-        "service_scope_flexibility"
-      ]
-    },
-    {
-      "rq_id": "RQ03",
-      "title": "Need timing",
-      "status": "partial",
-      "answer": "Timing constraints appear in travel and slot-availability contexts; typical intervals are unknown.",
-      "theme_ids": [
-        "service_availability_scheduling"
-      ]
-    },
-    {
-      "rq_id": "RQ04",
-      "title": "Same-category subsequent service",
-      "status": "insufficient",
-      "answer": "Repeated service use is mentioned, but separate completed bookings and package redemptions cannot reliably be distinguished.",
-      "theme_ids": [
-        "repeat_usage_and_loyalty",
-        "service_availability_scheduling",
-        "pricing_affordability"
-      ]
-    },
-    {
-      "rq_id": "RQ05",
-      "title": "Cross-category subsequent service",
-      "status": "insufficient",
-      "answer": "Qualifying cross-category repeat is not established. InstaHelp is excluded as an anchor.",
-      "theme_ids": [
-        "service_scope_flexibility"
-      ]
-    },
-    {
-      "rq_id": "RQ06",
-      "title": "Reasons for returning",
-      "status": "partial",
-      "answer": "Reliability and convenience are potential reasons for returning; explicit links to separate completed bookings are sparse.",
-      "theme_ids": [
-        "repeat_usage_and_loyalty",
-        "professional_quality_training",
-        "service_availability_scheduling"
-      ]
-    },
-    {
-      "rq_id": "RQ07",
-      "title": "Reasons for not returning",
-      "status": "partial",
-      "answer": "Some explicit departure intentions appear alongside complaints; dissatisfaction alone does not establish non-return.",
-      "theme_ids": [
-        "pricing_affordability",
-        "customer_support_ai",
-        "service_availability_scheduling",
-        "professional_quality_training",
-        "app_usability_technical_issues"
-      ]
-    },
-    {
-      "rq_id": "RQ08",
-      "title": "Alternatives and off-app actions",
-      "status": "partial",
-      "answer": "Alternative mentions, stated preferences, solicitation and actual off-app actions are distinct signals. Completion is unclear.",
-      "theme_ids": [
-        "alternative_providers_off_app"
-      ]
-    },
-    {
-      "rq_id": "RQ09",
-      "title": "Returner vs non-returner",
-      "status": "insufficient",
-      "answer": "Verified returner and non-returner cohorts are unavailable.",
-      "theme_ids": [
-        "repeat_usage_and_loyalty",
-        "alternative_providers_off_app",
-        "customer_support_ai"
-      ]
-    },
-    {
-      "rq_id": "RQ10",
-      "title": "Segment differences",
-      "status": "insufficient",
-      "answer": "Reliable comparisons by category, city, household and acquisition channel are not supported.",
-      "theme_ids": [
-        "geographic_service_coverage",
-        "service_scope_flexibility",
-        "safety_security_concerns"
-      ]
-    },
-    {
-      "rq_id": "RQ11",
-      "title": "Recurring unmet needs",
-      "status": "supported",
-      "answer": "Candidate unmet needs include transparent prices, reliable scheduling, escalation, quality, usability, customization and safety.",
-      "theme_ids": [
-        "pricing_affordability",
-        "service_availability_scheduling",
-        "customer_support_ai",
-        "professional_quality_training",
-        "app_usability_technical_issues",
-        "service_scope_flexibility"
-      ]
-    },
-    {
-      "rq_id": "RQ12",
-      "title": "Sampling bias and silent non-returners",
-      "status": "supported",
-      "answer": "Single-source public feedback cannot capture silent non-returners. Use authorized transaction-linked cohorts and targeted interviews.",
-      "theme_ids": [
-        "alternative_providers_off_app",
-        "repeat_usage_and_loyalty"
-      ]
-    }
-  ],
-  "opportunities": [
-    {
-      "rank": 1,
-      "title": "Human support escalation",
-      "score": 30,
-      "cited_reviews": 5,
-      "theme_id": "customer_support_ai",
-      "track": "Retention experiment",
-      "experiment": "Test a faster human escalation route against the existing support experience.",
-      "guardrails": "Resolution time, resolution rate and support cost."
-    },
-    {
-      "rank": 2,
-      "title": "Pricing transparency",
-      "score": 26,
-      "cited_reviews": 7,
-      "theme_id": "pricing_affordability",
-      "track": "Retention experiment",
-      "experiment": "Test itemized upfront estimates and explicit charge confirmation.",
-      "guardrails": "Quote-to-final-price variance and margin."
-    },
-    {
-      "rank": 3,
-      "title": "Quality assurance",
-      "score": 24,
-      "cited_reviews": 6,
-      "theme_id": "professional_quality_training",
-      "track": "Retention experiment",
-      "experiment": "Test category-specific quality checks and service recovery.",
-      "guardrails": "Redo rate, complaints and provider quality."
-    },
-    {
-      "rank": 3,
-      "title": "Loyalty incentives",
-      "score": 24,
-      "cited_reviews": 11,
-      "theme_id": "repeat_usage_and_loyalty",
-      "track": "Retention experiment",
-      "experiment": "Test a transparent incentive within 90 days after an eligible completed anchor.",
-      "guardrails": "Incremental bookings, contribution margin and discount cost."
-    },
-    {
-      "rank": 3,
-      "title": "Scheduling reliability",
-      "score": 24,
-      "cited_reviews": 6,
-      "theme_id": "service_availability_scheduling",
-      "track": "Retention experiment",
-      "experiment": "Test backup assignment and consent-based rescheduling.",
-      "guardrails": "Fulfillment, cancellations and provider utilization."
-    },
-    {
-      "rank": 6,
-      "title": "Service customization",
-      "score": 22,
-      "cited_reviews": 4,
-      "theme_id": "service_scope_flexibility",
-      "track": "Retention experiment",
-      "experiment": "Test flexible cleaning quantities and clearer add-on scope.",
-      "guardrails": "Conversion, fulfillment and incremental margin."
-    },
-    {
-      "title": "Safety and security",
-      "track": "Safety priority",
-      "theme_id": "safety_security_concerns",
-      "experiment": "Investigate reported concerns, strengthen identity and team-size communication and provide safety escalation.",
-      "guardrails": "Safety incident handling and resolution; safeguards are not conditional on retention uplift."
-    },
-    {
-      "title": "Worker fairness",
-      "track": "Research / operations",
-      "theme_id": "worker_conditions_fairness",
-      "experiment": "Investigate provider conditions and seek direct provider feedback.",
-      "guardrails": "Provider welfare, earnings and service quality."
-    },
-    {
-      "title": "Geographic expansion",
-      "track": "Research / operations",
-      "theme_id": "geographic_service_coverage",
-      "experiment": "Validate unmet demand and operational supply before considering a market pilot.",
-      "guardrails": "Fulfillment, supply capacity and unit economics."
-    }
-  ],
   "evaluation": {
     "records": 20,
     "fields": 320,
@@ -576,20 +219,1058 @@
       "next_service"
     ]
   },
-  "limitations": [
-    "Only 87 of 3,505 collected records were historically processed; one is excluded from exploratory aggregates.",
-    "Underlying source-use clearance remains unverified; this package does not include original reviews or row-level evidence.",
-    "Public review samples are nonrepresentative; silent non-returners are not observed.",
-    "Repeat signals are self-reported, not verified 90-day booking outcomes. Unknown is not churn.",
-    "AI-assisted reference labels are not independent ground truth. Exact evidence matching is not semantic verification.",
-    "Metadata is sparse; no reliable segment-level retention comparisons.",
-    "All source records remain on the formal processing hold.",
-    "Opportunity scores are ordinal planning judgments, not measured effects.",
-    "The public dashboard is a static research snapshot, not a live extraction service."
+  "as_of": "2026-11-29",
+  "collected": 3505,
+  "processed": 3485,
+  "exploratory": 3484,
+  "privacy_hold": 21,
+  "formal_eligible": 0,
+  "field_cohort": 3277,
+  "secondary_cohort": 121,
+  "legacy_cohort": 86,
+  "theme_support_reviews": 2913,
+  "known_signals": 8620,
+  "assigned_signals": 8464,
+  "populated_themes": 224,
+  "assignment_coverage": 98.6191,
+  "initial_assignment_coverage": 71.2942559130307,
+  "estimated_scale_cost": 12.6239,
+  "repeat_distribution": {
+    "Unknown": 2859,
+    "Reported repeat, timing unknown": 134,
+    "Non-repeat intention": 110,
+    "Alternative provider reported": 90,
+    "Reported repeat, timing known": 45,
+    "Positive repeat intention": 39
+  },
+  "dimensions": {
+    "acquisition_channel": {
+      "ORIGINAL_FIELD": {
+        "known": 21,
+        "assigned": 21
+      },
+      "SECONDARY_PARAPHRASE": {
+        "known": 5,
+        "assigned": 5
+      }
+    },
+    "advocacy": {
+      "ORIGINAL_FIELD": {
+        "known": 249,
+        "assigned": 241
+      },
+      "SECONDARY_PARAPHRASE": {
+        "known": 1,
+        "assigned": 1
+      }
+    },
+    "alternative_provider": {
+      "ORIGINAL_FIELD": {
+        "known": 260,
+        "assigned": 256
+      },
+      "SECONDARY_PARAPHRASE": {
+        "known": 23,
+        "assigned": 23
+      }
+    },
+    "household_type": {
+      "ORIGINAL_FIELD": {
+        "known": 48,
+        "assigned": 47
+      },
+      "SECONDARY_PARAPHRASE": {
+        "known": 16,
+        "assigned": 16
+      }
+    },
+    "need_timing": {
+      "ORIGINAL_FIELD": {
+        "known": 218,
+        "assigned": 218
+      },
+      "SECONDARY_PARAPHRASE": {
+        "known": 17,
+        "assigned": 17
+      }
+    },
+    "need_trigger": {
+      "ORIGINAL_FIELD": {
+        "known": 338,
+        "assigned": 338
+      },
+      "SECONDARY_PARAPHRASE": {
+        "known": 27,
+        "assigned": 27
+      }
+    },
+    "next_service": {
+      "ORIGINAL_FIELD": {
+        "known": 160,
+        "assigned": 154
+      },
+      "SECONDARY_PARAPHRASE": {
+        "known": 27,
+        "assigned": 27
+      }
+    },
+    "off_app_behavior": {
+      "ORIGINAL_FIELD": {
+        "known": 143,
+        "assigned": 137
+      },
+      "SECONDARY_PARAPHRASE": {
+        "known": 24,
+        "assigned": 24
+      }
+    },
+    "post_service_expectation": {
+      "ORIGINAL_FIELD": {
+        "known": 837,
+        "assigned": 837
+      },
+      "SECONDARY_PARAPHRASE": {
+        "known": 39,
+        "assigned": 39
+      }
+    },
+    "previous_experience": {
+      "ORIGINAL_FIELD": {
+        "known": 2333,
+        "assigned": 2322
+      },
+      "SECONDARY_PARAPHRASE": {
+        "known": 74,
+        "assigned": 74
+      }
+    },
+    "previous_service": {
+      "ORIGINAL_FIELD": {
+        "known": 914,
+        "assigned": 869
+      },
+      "SECONDARY_PARAPHRASE": {
+        "known": 66,
+        "assigned": 65
+      }
+    },
+    "provider_preference": {
+      "ORIGINAL_FIELD": {
+        "known": 204,
+        "assigned": 197
+      },
+      "SECONDARY_PARAPHRASE": {
+        "known": 9,
+        "assigned": 9
+      }
+    },
+    "repeat_barrier": {
+      "ORIGINAL_FIELD": {
+        "known": 851,
+        "assigned": 820
+      },
+      "SECONDARY_PARAPHRASE": {
+        "known": 15,
+        "assigned": 15
+      }
+    },
+    "repeat_reason": {
+      "ORIGINAL_FIELD": {
+        "known": 98,
+        "assigned": 97
+      },
+      "SECONDARY_PARAPHRASE": {
+        "known": 6,
+        "assigned": 6
+      }
+    },
+    "repeat_status": {
+      "ORIGINAL_FIELD": {
+        "known": 418,
+        "assigned": 418
+      },
+      "SECONDARY_PARAPHRASE": {
+        "known": 22,
+        "assigned": 22
+      }
+    },
+    "unmet_need": {
+      "ORIGINAL_FIELD": {
+        "known": 1127,
+        "assigned": 1092
+      },
+      "SECONDARY_PARAPHRASE": {
+        "known": 30,
+        "assigned": 30
+      }
+    }
+  },
+  "themes": [
+    {
+      "theme_id": "GT_09_T006",
+      "title": "Customer Support Accessibility and Quality",
+      "dimension": "post_service_expectation",
+      "original": 226,
+      "secondary": null
+    },
+    {
+      "theme_id": "GT_09_T004",
+      "title": "Compensation and Refunds",
+      "dimension": "post_service_expectation",
+      "original": 144,
+      "secondary": 7
+    },
+    {
+      "theme_id": "GT_09_T003",
+      "title": "Booking Preferences and Flexibility",
+      "dimension": "post_service_expectation",
+      "original": 22,
+      "secondary": null
+    },
+    {
+      "theme_id": "GT_09_T017",
+      "title": "Service Completion and Timeliness",
+      "dimension": "post_service_expectation",
+      "original": 48,
+      "secondary": null
+    },
+    {
+      "theme_id": "GT_09_T024",
+      "title": "Transparency and Communication",
+      "dimension": "post_service_expectation",
+      "original": 47,
+      "secondary": null
+    },
+    {
+      "theme_id": "GT_06_T002",
+      "title": "Appliance Malfunction or Repair Need",
+      "dimension": "need_trigger",
+      "original": 81,
+      "secondary": 9
+    },
+    {
+      "theme_id": "GT_06_T004",
+      "title": "Cleaning and Deep Cleaning Needs",
+      "dimension": "need_trigger",
+      "original": 36,
+      "secondary": null
+    },
+    {
+      "theme_id": "GT_06_T009",
+      "title": "Event or Guest Preparation",
+      "dimension": "need_trigger",
+      "original": 6,
+      "secondary": null
+    },
+    {
+      "theme_id": "GT_06_T001",
+      "title": "AC Service and Cooling Issues",
+      "dimension": "need_trigger",
+      "original": 30,
+      "secondary": null
+    },
+    {
+      "theme_id": "GT_06_T010",
+      "title": "Festive and Event-Driven Needs",
+      "dimension": "need_trigger",
+      "original": 21,
+      "secondary": 7
+    },
+    {
+      "theme_id": "GT_05_T001",
+      "title": "Immediate or Urgent Need",
+      "dimension": "need_timing",
+      "original": 36,
+      "secondary": null
+    },
+    {
+      "theme_id": "GT_05_T003",
+      "title": "Specific Date and Time Requests",
+      "dimension": "need_timing",
+      "original": 60,
+      "secondary": null
+    },
+    {
+      "theme_id": "GT_05_T006",
+      "title": "Event-Driven Timing",
+      "dimension": "need_timing",
+      "original": 24,
+      "secondary": 6
+    },
+    {
+      "theme_id": "GT_05_T002",
+      "title": "Flexible or On-Demand Timing",
+      "dimension": "need_timing",
+      "original": 9,
+      "secondary": null
+    },
+    {
+      "theme_id": "GT_07_T003",
+      "title": "Appliance Repair and Service",
+      "dimension": "next_service",
+      "original": 37,
+      "secondary": 8
+    },
+    {
+      "theme_id": "GT_07_T004",
+      "title": "Cleaning Services",
+      "dimension": "next_service",
+      "original": 28,
+      "secondary": 6
+    },
+    {
+      "theme_id": "GT_07_T001",
+      "title": "Air Conditioner Services",
+      "dimension": "next_service",
+      "original": 16,
+      "secondary": 5
+    },
+    {
+      "theme_id": "GT_14_T008",
+      "title": "Service Satisfaction and Quality",
+      "dimension": "repeat_reason",
+      "original": 52,
+      "secondary": null
+    },
+    {
+      "theme_id": "GT_14_T002",
+      "title": "Convenience and Ease of Use",
+      "dimension": "repeat_reason",
+      "original": 13,
+      "secondary": null
+    },
+    {
+      "theme_id": "GT_14_T005",
+      "title": "Preference for Specific Professionals",
+      "dimension": "repeat_reason",
+      "original": 7,
+      "secondary": null
+    },
+    {
+      "theme_id": "GT_13_T001",
+      "title": "Customer Support and Resolution Issues",
+      "dimension": "repeat_barrier",
+      "original": 103,
+      "secondary": null
+    },
+    {
+      "theme_id": "GT_13_T004",
+      "title": "High, Unjustified, or Non-Transparent Charges",
+      "dimension": "repeat_barrier",
+      "original": 160,
+      "secondary": null
+    },
+    {
+      "theme_id": "GT_13_T003",
+      "title": "Booking, Scheduling, and Availability Barriers",
+      "dimension": "repeat_barrier",
+      "original": 184,
+      "secondary": null
+    },
+    {
+      "theme_id": "GT_13_T006",
+      "title": "Service Quality and Professionalism Concerns",
+      "dimension": "repeat_barrier",
+      "original": 132,
+      "secondary": null
+    },
+    {
+      "theme_id": "GT_03_T004",
+      "title": "Local and Informal Service Providers",
+      "dimension": "alternative_provider",
+      "original": 107,
+      "secondary": 15
+    },
+    {
+      "theme_id": "GT_03_T002",
+      "title": "Competing Online Platforms",
+      "dimension": "alternative_provider",
+      "original": 71,
+      "secondary": null
+    },
+    {
+      "theme_id": "GT_03_T001",
+      "title": "Brand-Authorized Service Centers",
+      "dimension": "alternative_provider",
+      "original": 27,
+      "secondary": null
+    },
+    {
+      "theme_id": "GT_08_T003",
+      "title": "DIY or Self-Service Actions",
+      "dimension": "off_app_behavior",
+      "original": 10,
+      "secondary": 7
+    },
+    {
+      "theme_id": "GT_08_T009",
+      "title": "Switching to Alternative Service Providers",
+      "dimension": "off_app_behavior",
+      "original": 83,
+      "secondary": 13
+    },
+    {
+      "theme_id": "GT_15_T002",
+      "title": "Positive Repeat Intention",
+      "dimension": "repeat_status",
+      "original": 39,
+      "secondary": null
+    },
+    {
+      "theme_id": "GT_15_T003",
+      "title": "Negative Repeat Intention",
+      "dimension": "repeat_status",
+      "original": 110,
+      "secondary": null
+    },
+    {
+      "theme_id": "GT_16_T007",
+      "title": "Customer Support Accessibility and Effectiveness",
+      "dimension": "unmet_need",
+      "original": 236,
+      "secondary": null
+    },
+    {
+      "theme_id": "GT_16_T004",
+      "title": "Booking Reliability and Availability",
+      "dimension": "unmet_need",
+      "original": 56,
+      "secondary": null
+    },
+    {
+      "theme_id": "GT_16_T013",
+      "title": "Pricing Transparency and Fairness",
+      "dimension": "unmet_need",
+      "original": 98,
+      "secondary": null
+    },
+    {
+      "theme_id": "GT_16_T022",
+      "title": "Service Quality and Professionalism",
+      "dimension": "unmet_need",
+      "original": 104,
+      "secondary": null
+    },
+    {
+      "theme_id": "GT_12_T015",
+      "title": "Preference for Specific Provider",
+      "dimension": "provider_preference",
+      "original": 49,
+      "secondary": null
+    },
+    {
+      "theme_id": "GT_13_T011",
+      "title": "Comparison to Alternative Providers",
+      "dimension": "repeat_barrier",
+      "original": 21,
+      "secondary": null
+    }
   ],
-  "confirmed_90_day_retention": false,
-  "independent_accuracy_evaluation_completed": false,
-  "source_use_clearance_unverified": true,
-  "semantic_accuracy_verified": false,
-  "underlying_source_public_reuse_approved": false
+  "questions": [
+    {
+      "id": "RQ01",
+      "title": "Post-service expectations",
+      "status": "EXPLORATORY_SUPPORTED",
+      "findings": [
+        {
+          "statement": "Many reviews express expectations for accessible, responsive, and effective customer support after service completion.",
+          "theme_ids": [
+            "GT_09_T006"
+          ],
+          "limit": "Expectations may not translate to actual repeat behavior; reviews may overrepresent dissatisfied users."
+        },
+        {
+          "statement": "There are frequent requests for compensation, refunds, or credits due to service failures or inconvenience.",
+          "theme_ids": [
+            "GT_09_T004"
+          ],
+          "limit": "Compensation requests may reflect negative experiences, not generalizable to all users."
+        },
+        {
+          "statement": "Users desire booking flexibility, including rescheduling, cancellation without penalty, and the ability to choose preferred professionals.",
+          "theme_ids": [
+            "GT_09_T003"
+          ],
+          "limit": "Expressed preferences may not indicate actual booking actions."
+        },
+        {
+          "statement": "Expectations for timely service completion, reliability, and clear communication are common.",
+          "theme_ids": [
+            "GT_09_T017",
+            "GT_09_T024"
+          ],
+          "limit": "Silent non-returners with unmet expectations are not directly observed."
+        }
+      ],
+      "gap": "No direct observation of silent non-returners' expectations; positive expectations may be underreported.",
+      "next_research": "Survey silent non-returners and satisfied users for a balanced view of post-service expectations."
+    },
+    {
+      "id": "RQ02",
+      "title": "Need triggers",
+      "status": "EXPLORATORY_SUPPORTED",
+      "findings": [
+        {
+          "statement": "Appliance malfunction or repair needs are a major trigger for service requests.",
+          "theme_ids": [
+            "GT_06_T002"
+          ],
+          "limit": "Triggers are self-reported and may not represent all user segments."
+        },
+        {
+          "statement": "Cleaning and deep cleaning needs, including event or guest preparation, are frequently cited as triggers.",
+          "theme_ids": [
+            "GT_06_T004",
+            "GT_06_T009"
+          ],
+          "limit": "Event-driven triggers may be seasonally biased."
+        },
+        {
+          "statement": "AC service and cooling issues are a common reason for booking.",
+          "theme_ids": [
+            "GT_06_T001"
+          ],
+          "limit": "May overrepresent certain service categories."
+        },
+        {
+          "statement": "Festive and event-driven needs also prompt service requests.",
+          "theme_ids": [
+            "GT_06_T010"
+          ],
+          "limit": "Not all event-driven needs result in bookings."
+        }
+      ],
+      "gap": "Limited insight into triggers for silent non-returners or less vocal segments.",
+      "next_research": "Conduct targeted interviews to uncover latent or unexpressed need triggers."
+    },
+    {
+      "id": "RQ03",
+      "title": "Need timing",
+      "status": "EXPLORATORY_SUPPORTED",
+      "findings": [
+        {
+          "statement": "Immediate or urgent need is a common timing for service requests.",
+          "theme_ids": [
+            "GT_05_T001"
+          ],
+          "limit": "Urgency may be overrepresented in review data."
+        },
+        {
+          "statement": "Specific date and time requests, as well as event-driven timing, are frequently mentioned.",
+          "theme_ids": [
+            "GT_05_T003",
+            "GT_05_T006"
+          ],
+          "limit": "Event-driven timing may reflect seasonal or situational spikes."
+        },
+        {
+          "statement": "Some users express a preference for flexible or on-demand timing.",
+          "theme_ids": [
+            "GT_05_T002"
+          ],
+          "limit": "Flexible timing may not indicate actual booking behavior."
+        }
+      ],
+      "gap": "No direct evidence on timing preferences of silent non-returners or those who do not leave reviews.",
+      "next_research": "Survey a broader user base to validate timing preferences and constraints."
+    },
+    {
+      "id": "RQ04",
+      "title": "Subsequent services",
+      "status": "PARTIAL",
+      "findings": [
+        {
+          "statement": "Appliance repair and cleaning appear as separate subsequent-service themes.",
+          "theme_ids": [
+            "GT_07_T003",
+            "GT_07_T004"
+          ],
+          "limit": "The cited same-dimension review sets do not overlap; no sequence or co-occurrence is established."
+        },
+        {
+          "statement": "AC services and cleaning appear as separate subsequent-service themes.",
+          "theme_ids": [
+            "GT_07_T001",
+            "GT_07_T004"
+          ],
+          "limit": "The cited same-dimension review sets do not overlap; no sequence or co-occurrence is established."
+        }
+      ],
+      "gap": "No data on actual booking sequences or cross-category retention.",
+      "next_research": "Analyze transaction logs to verify cross-category repeat patterns."
+    },
+    {
+      "id": "RQ05",
+      "title": "Repeat reasons",
+      "status": "EXPLORATORY_SUPPORTED",
+      "findings": [
+        {
+          "statement": "Service satisfaction and quality are the most cited reasons for actual or intended repeat.",
+          "theme_ids": [
+            "GT_14_T008"
+          ],
+          "limit": "Positive experiences may be more likely to be reported by repeaters."
+        },
+        {
+          "statement": "Convenience and ease of use motivate repeat intentions.",
+          "theme_ids": [
+            "GT_14_T002"
+          ],
+          "limit": "Convenience may be context-dependent and not generalizable."
+        },
+        {
+          "statement": "Preference for specific professionals or consistency in providers is a repeat driver.",
+          "theme_ids": [
+            "GT_14_T005"
+          ],
+          "limit": "Preference may not always result in actual repeat bookings."
+        }
+      ],
+      "gap": "Limited data on repeat motivations among silent or dissatisfied non-returners.",
+      "next_research": "Qualitative interviews with both repeaters and non-repeaters to deepen understanding of motivations."
+    },
+    {
+      "id": "RQ06",
+      "title": "Repeat barriers",
+      "status": "EXPLORATORY_SUPPORTED",
+      "findings": [
+        {
+          "statement": "Customer support and resolution issues are a major barrier to repeat.",
+          "theme_ids": [
+            "GT_13_T001"
+          ],
+          "limit": "Barriers may be overrepresented among dissatisfied reviewers."
+        },
+        {
+          "statement": "High, unjustified, or non-transparent charges deter repeat usage.",
+          "theme_ids": [
+            "GT_13_T004"
+          ],
+          "limit": "Pricing concerns may be more salient for price-sensitive users."
+        },
+        {
+          "statement": "Booking, scheduling, and availability barriers are frequently cited.",
+          "theme_ids": [
+            "GT_13_T003"
+          ],
+          "limit": "Reported barriers may not capture all friction points."
+        },
+        {
+          "statement": "Service quality and professionalism concerns also inhibit repeat.",
+          "theme_ids": [
+            "GT_13_T006"
+          ],
+          "limit": "Silent non-returners with similar barriers are not directly observed."
+        }
+      ],
+      "gap": "No direct input from users who silently churn without leaving reviews.",
+      "next_research": "Track silent churners via app analytics and follow up with targeted surveys."
+    },
+    {
+      "id": "RQ07",
+      "title": "Alternatives and off-app behavior",
+      "status": "EXPLORATORY_SUPPORTED",
+      "findings": [
+        {
+          "statement": "Local and informal service providers are the most frequently mentioned alternatives.",
+          "theme_ids": [
+            "GT_03_T004"
+          ],
+          "limit": "Mentions may reflect dissatisfaction or price sensitivity."
+        },
+        {
+          "statement": "Competing online platforms and brand-authorized service centers are also considered as alternatives.",
+          "theme_ids": [
+            "GT_03_T002",
+            "GT_03_T001"
+          ],
+          "limit": "Alternative provider mentions do not confirm actual switching."
+        },
+        {
+          "statement": "DIY and alternative-provider themes appear in off-app classifications; the latter includes intentions and cannot establish actual switching.",
+          "theme_ids": [
+            "GT_08_T003",
+            "GT_08_T009"
+          ],
+          "limit": "DIY actions may be underreported by less vocal users."
+        }
+      ],
+      "gap": "No direct measurement of actual off-app transactions or provider switching rates.",
+      "next_research": "Link review data with transaction records and conduct follow-up interviews."
+    },
+    {
+      "id": "RQ08",
+      "title": "Reported repeat segments",
+      "status": "PARTIAL",
+      "findings": [
+        {
+          "statement": "Service satisfaction is reported in 14 of 39 positive-repeat-intention reviews; provider preference is a candidate relationship.",
+          "theme_ids": [
+            "GT_14_T008",
+            "GT_14_T005",
+            "GT_15_T002"
+          ],
+          "limit": "Exploratory counts; no adjusted comparative inference. Suppressed cells are not zero."
+        },
+        {
+          "statement": "Support issues and charges appear in 14 and 12 of 110 non-repeat-intention reviews, respectively.",
+          "theme_ids": [
+            "GT_13_T001",
+            "GT_13_T004",
+            "GT_15_T003"
+          ],
+          "limit": "Exploratory counts; no adjusted comparative inference. Suppressed cells are not zero."
+        }
+      ],
+      "gap": "Silent non-returners and those with unknown repeat status are not directly compared.",
+      "next_research": "Expand segmentation analysis with direct user surveys and behavioral data."
+    },
+    {
+      "id": "RQ09",
+      "title": "Category and city",
+      "status": "INSUFFICIENT",
+      "findings": [],
+      "gap": "No city-level or robust service category comparison data is provided.",
+      "next_research": "Collect and analyze city- and category-specific data for comparative insights."
+    },
+    {
+      "id": "RQ10",
+      "title": "Household and acquisition",
+      "status": "INSUFFICIENT",
+      "findings": [],
+      "gap": "No cross-tabulated or segment-level data on household type or acquisition channel is available.",
+      "next_research": "Gather structured data on household and acquisition segments for analysis."
+    },
+    {
+      "id": "RQ11",
+      "title": "Unmet needs",
+      "status": "EXPLORATORY_SUPPORTED",
+      "findings": [
+        {
+          "statement": "Customer support accessibility and effectiveness are the most frequently cited unmet needs.",
+          "theme_ids": [
+            "GT_16_T007"
+          ],
+          "limit": "Unmet needs may be overrepresented among dissatisfied reviewers."
+        },
+        {
+          "statement": "Booking reliability and availability remain persistent unmet needs.",
+          "theme_ids": [
+            "GT_16_T004"
+          ],
+          "limit": "Silent non-returners with unmet needs are not directly observed."
+        },
+        {
+          "statement": "Pricing transparency and fairness are recurring concerns.",
+          "theme_ids": [
+            "GT_16_T013"
+          ],
+          "limit": "Pricing issues may be more salient for certain user segments."
+        },
+        {
+          "statement": "Service quality and professionalism are repeatedly cited as unmet needs.",
+          "theme_ids": [
+            "GT_16_T022"
+          ],
+          "limit": "Reported unmet needs may not reflect the experience of all users."
+        }
+      ],
+      "gap": "No direct input from users who do not leave reviews or silently churn.",
+      "next_research": "Survey silent non-returners and satisfied users to validate unmet needs."
+    },
+    {
+      "id": "RQ12",
+      "title": "Bias and silent non-returners",
+      "status": "PARTIAL",
+      "findings": [],
+      "gap": "No direct data on silent non-returners or unbiased population rates.",
+      "next_research": "Combine review analytics with behavioral data and targeted surveys to address bias."
+    }
+  ],
+  "opportunities": [
+    {
+      "id": "OP01",
+      "title": "Improve Customer Support Accessibility and Resolution",
+      "track": "RETENTION_EXPERIMENT",
+      "retention_rank": 1,
+      "priority_score": 28,
+      "original_support_lower_bound": 236,
+      "intervention": "Introduce a prioritized human support escalation option for post-service issues within the app.",
+      "guardrails": [
+        "No increase in complaint resolution time",
+        "No negative impact on CSAT"
+      ],
+      "limitations": "May not address silent non-returners who do not contact support; support improvements may not scale cost-effectively.",
+      "score_rationale": "High relevance and impact due to strong evidence of support as a repeat barrier; feasibility moderate due to operational complexity.",
+      "theme_ids": [
+        "GT_09_T006",
+        "GT_13_T001",
+        "GT_16_T007"
+      ],
+      "relevance": 3,
+      "customer_impact": 3,
+      "evidence_breadth": 3,
+      "feasibility": 2,
+      "original_union": 347,
+      "experiment": "Randomized controlled trial: eligible anchor-booking customers with post-service issues are randomly assigned to receive either standard support or enhanced human escalation. Denominator: eligible customers (one qualifying anchor per customer in the analysis cohort) with a post-service issue. Assignment unit: customer. Guardrails: no increase in complaint resolution time, no negative impact on CSAT."
+    },
+    {
+      "id": "OP02",
+      "title": "Increase Pricing Transparency and Fairness",
+      "track": "RETENTION_EXPERIMENT",
+      "retention_rank": 2,
+      "priority_score": 28,
+      "original_support_lower_bound": 160,
+      "intervention": "Display detailed price breakdowns and highlight price guarantees before booking confirmation.",
+      "guardrails": [
+        "No decrease in average order value",
+        "No increase in booking abandonment"
+      ],
+      "limitations": "Pricing transparency may not address all value concerns; may not impact highly price-sensitive segments. Randomize before exposure to pricing changes; avoid conditioning analysis on post-treatment completion.",
+      "score_rationale": "High relevance and feasibility; moderate impact as price transparency may not convert all price-sensitive users.",
+      "theme_ids": [
+        "GT_13_T004",
+        "GT_16_T013"
+      ],
+      "relevance": 3,
+      "customer_impact": 2,
+      "evidence_breadth": 3,
+      "feasibility": 3,
+      "original_union": 203,
+      "experiment": "Randomized controlled trial: eligible anchor-booking customers are randomly assigned to see either standard pricing or enhanced transparent pricing. Denominator: eligible customers (one qualifying anchor per customer in the analysis cohort). Assignment unit: customer. Guardrails: no decrease in average order value, no increase in booking abandonment."
+    },
+    {
+      "id": "OP03",
+      "title": "Enhance Booking Reliability and Availability",
+      "track": "RETENTION_EXPERIMENT",
+      "retention_rank": 3,
+      "priority_score": 28,
+      "original_support_lower_bound": 184,
+      "intervention": "Implement overbooking buffers and real-time slot availability updates to reduce cancellations and unfulfilled bookings.",
+      "guardrails": [
+        "No increase in operational cost per booking",
+        "No negative impact on provider utilization"
+      ],
+      "limitations": "Operational changes may require provider cooperation; may not address all causes of booking failure.",
+      "score_rationale": "High relevance and impact; feasibility moderate due to operational dependencies.",
+      "theme_ids": [
+        "GT_13_T003",
+        "GT_16_T004"
+      ],
+      "relevance": 3,
+      "customer_impact": 3,
+      "evidence_breadth": 3,
+      "feasibility": 2,
+      "original_union": 202,
+      "experiment": "Randomized controlled trial: eligible anchor-booking customers are randomly assigned to standard or enhanced booking reliability features. Denominator: eligible customers (one qualifying anchor per customer in the analysis cohort). Assignment unit: customer. Guardrails: no increase in operational cost per booking, no negative impact on provider utilization."
+    },
+    {
+      "id": "OP04",
+      "title": "Pilot Service Quality and Professionalism Initiatives",
+      "track": "RETENTION_EXPERIMENT",
+      "retention_rank": 4,
+      "priority_score": 28,
+      "original_support_lower_bound": 132,
+      "intervention": "Introduce targeted quality training and post-service quality checks for select providers.",
+      "guardrails": [
+        "No increase in complaint rates",
+        "No negative impact on provider retention"
+      ],
+      "limitations": "Quality improvements may take time to reflect in repeat rates; provider-level assignment may dilute effect size.",
+      "score_rationale": "High relevance and impact; feasibility moderate due to training and monitoring requirements.",
+      "theme_ids": [
+        "GT_13_T006",
+        "GT_16_T022",
+        "GT_14_T008"
+      ],
+      "relevance": 3,
+      "customer_impact": 3,
+      "evidence_breadth": 3,
+      "feasibility": 2,
+      "original_union": 251,
+      "experiment": "Randomized controlled trial: anchor-booking customers are randomly assigned to providers with or without enhanced quality interventions. Denominator: eligible customers (one qualifying anchor per customer in the analysis cohort). Assignment unit: provider. Guardrails: no increase in complaint rates, no negative impact on provider retention."
+    },
+    {
+      "id": "OP07",
+      "title": "Research: Understand Silent Non-Returners and Satisfied Non-Reviewers",
+      "track": "RESEARCH",
+      "retention_rank": null,
+      "priority_score": null,
+      "original_support_lower_bound": null,
+      "intervention": "Conduct targeted surveys and behavioral analysis of customers who do not return or do not leave reviews after anchor bookings.",
+      "guardrails": [],
+      "limitations": "Survey response bias; may not reach all silent non-returners. Cited next-service themes do not establish silent non-returner behavior; this is a methodological research gap.",
+      "score_rationale": "High relevance and impact for evidence breadth; feasibility low due to data and outreach challenges.",
+      "theme_ids": [],
+      "relevance": 3,
+      "customer_impact": 3,
+      "evidence_breadth": 3,
+      "feasibility": 1,
+      "original_union": null,
+      "experiment": "Not applicable (research track)."
+    },
+    {
+      "id": "OP05",
+      "title": "Enable Preferred Professional Rebooking",
+      "track": "RETENTION_EXPERIMENT",
+      "retention_rank": 5,
+      "priority_score": 24,
+      "original_support_lower_bound": 49,
+      "intervention": "Add a 'Rebook Preferred Professional' feature for eligible repeatable services.",
+      "guardrails": [
+        "No negative impact on provider fairness",
+        "No increase in booking failures"
+      ],
+      "limitations": "Provider availability may limit feature effectiveness; not all categories support repeat with same professional.",
+      "score_rationale": "Moderate relevance and impact; high feasibility for app-based implementation.",
+      "theme_ids": [
+        "GT_14_T005",
+        "GT_12_T015"
+      ],
+      "relevance": 2,
+      "customer_impact": 2,
+      "evidence_breadth": 3,
+      "feasibility": 3,
+      "original_union": 50,
+      "experiment": "Randomized controlled trial: eligible anchor-booking customers are randomly assigned to standard or preferred professional rebooking feature. Denominator: eligible customers (one qualifying anchor per customer in the analysis cohort) in repeatable categories. Assignment unit: customer. Guardrails: no negative impact on provider fairness, no increase in booking failures."
+    },
+    {
+      "id": "OP06",
+      "title": "Expand Flexible and On-Demand Booking Options",
+      "track": "RETENTION_EXPERIMENT",
+      "retention_rank": 6,
+      "priority_score": 22,
+      "original_support_lower_bound": 36,
+      "intervention": "Pilot an 'Express Booking' option for select categories with guaranteed rapid response.",
+      "guardrails": [
+        "No increase in provider no-shows",
+        "No negative impact on standard booking fulfillment"
+      ],
+      "limitations": "Provider capacity may constrain rapid response; may not be feasible in all locations or categories.",
+      "score_rationale": "Moderate relevance, impact, and feasibility; urgent needs are a clear but not universal driver.",
+      "theme_ids": [
+        "GT_05_T001",
+        "GT_05_T002"
+      ],
+      "relevance": 2,
+      "customer_impact": 2,
+      "evidence_breadth": 3,
+      "feasibility": 2,
+      "original_union": 45,
+      "experiment": "Randomized controlled trial: eligible anchor-booking customers are randomly assigned to standard or express booking option. Denominator: eligible customers (one qualifying anchor per customer in the analysis cohort) in urgent-need categories. Assignment unit: customer. Guardrails: no increase in provider no-shows, no negative impact on standard booking fulfillment."
+    },
+    {
+      "id": "OP08",
+      "title": "Target Retention Offers to Users Mentioning Alternatives or Off-App Actions",
+      "track": "RETENTION_EXPERIMENT",
+      "retention_rank": 7,
+      "priority_score": 22,
+      "original_support_lower_bound": 107,
+      "intervention": "Identify users mentioning alternatives or off-app actions and provide targeted retention offers (e.g., discounts, guarantees).",
+      "guardrails": [
+        "No negative impact on margin",
+        "No increase in fraudulent redemptions"
+      ],
+      "limitations": "Identification of alternative mentions may be incomplete; offer effectiveness may vary by segment. Use only consented first-party signals to identify eligible participants, not public-review identities.",
+      "score_rationale": "Moderate relevance, impact, and feasibility; explicit alternative mentions are actionable but not universal.",
+      "theme_ids": [
+        "GT_03_T004",
+        "GT_08_T009"
+      ],
+      "relevance": 2,
+      "customer_impact": 2,
+      "evidence_breadth": 3,
+      "feasibility": 2,
+      "original_union": 155,
+      "experiment": "Randomized controlled trial: eligible anchor-booking customers mentioning alternatives are randomly assigned to receive targeted offers or not. Denominator: eligible customers (one qualifying anchor per customer in the analysis cohort) with alternative/off-app mentions. Assignment unit: customer. Guardrails: no negative impact on margin, no increase in fraudulent redemptions."
+    }
+  ],
+  "hypotheses": [
+    {
+      "hypothesis": "Improving customer support accessibility and resolution may increase reported repeat intentions.",
+      "theme_ids": [
+        "GT_09_T006",
+        "GT_13_T001",
+        "GT_16_T007"
+      ],
+      "validation_needed": "Test via controlled interventions and track repeat booking rates."
+    },
+    {
+      "hypothesis": "Transparent and competitive pricing could reduce barriers and unmet needs, potentially increasing repeat usage.",
+      "theme_ids": [
+        "GT_13_T004",
+        "GT_16_T013"
+      ],
+      "validation_needed": "Experiment with pricing transparency and monitor impact on repeat intentions."
+    },
+    {
+      "hypothesis": "Service quality improvements may drive both satisfaction and repeat intentions.",
+      "theme_ids": [
+        "GT_14_T008",
+        "GT_13_T006",
+        "GT_16_T022"
+      ],
+      "validation_needed": "Pilot quality initiatives and measure changes in repeat-related feedback."
+    },
+    {
+      "hypothesis": "Booking reliability and availability enhancements may reduce friction and increase repeat behavior.",
+      "theme_ids": [
+        "GT_13_T003",
+        "GT_16_T004"
+      ],
+      "validation_needed": "Implement booking system improvements and assess repeat booking trends."
+    },
+    {
+      "hypothesis": "Preference for specific professionals may be leveraged to encourage repeat bookings if supported by app features.",
+      "theme_ids": [
+        "GT_14_T005",
+        "GT_12_T015"
+      ],
+      "validation_needed": "Enable preferred provider selection and track repeat usage."
+    },
+    {
+      "hypothesis": "Alternative provider availability and off-app actions may be reduced by addressing key barriers within the platform.",
+      "theme_ids": [
+        "GT_03_T004",
+        "GT_08_T009",
+        "GT_13_T011"
+      ],
+      "validation_needed": "Survey users who mention alternatives and test targeted retention offers."
+    },
+    {
+      "hypothesis": "Event-driven and urgent needs may be captured with more flexible, on-demand service options.",
+      "theme_ids": [
+        "GT_05_T001",
+        "GT_05_T006"
+      ],
+      "validation_needed": "Offer rapid-response services and monitor uptake among urgent-need segments."
+    }
+  ],
+  "limitations": [
+    "App-store and public reviews are nonrepresentative and subject to self-selection bias.",
+    "Silent non-returners and satisfied users are underrepresented or unobserved.",
+    "Theme assignments are exploratory and may contain semantic misclassification.",
+    "Counts reflect unique reviews, not unique customers or actual booking sequences.",
+    "No city, household, or acquisition channel cross-tabs are available.",
+    "Co-occurrence of themes does not confirm actual repeat or cross-category booking behavior.",
+    "Small cell suppression limits granularity for some segments.",
+    "No direct causal inference or population-level retention rates can be established.",
+    "Source-use clearance and public reuse of underlying records remain unverified; only aggregate research summaries are shown.",
+    "21 records excluded for privacy; 94 groups unresolved and 13 groups held. 96 unresolved and 60 held field signals.",
+    "Legacy pilot evidence is separate and excluded from theme counts.",
+    "Advocacy extraction includes 126 negative-recommendation records contrary to the positive-only definition; do not interpret its total as positive advocacy.",
+    "Off-app theme wording includes intentions, which cannot establish actual switching.",
+    "Post-service taxonomy includes pre-booking expectations; aftercare interpretation is provisional.",
+    "Theme support is not independent semantic verification.",
+    "Public reviews cannot establish actual 90-day retention; no booking telemetry.",
+    "55 low-support themes omitted from insight payload; low-frequency themes may still matter.",
+    "Reported scale cost excludes pilot, synthetic and other unaccounted failed requests."
+  ],
+  "audit_notes": [
+    "Research report retained 29 findings and 7 hypotheses, with 4 reference audit entries. Three RQ12 statements and one hypothesis lacked theme references.",
+    "Dashboard rephrases two RQ04 findings and downgrades that question to partial; two RQ08 findings are qualified. Original reports remain unchanged.",
+    "Research opportunity OP07 has no directly relevant cited evidence; presented as an unranked methodological gap without support or score.",
+    "Opportunity support is deduplicated across cited original-review themes; original scoring and retention ranks preserved. Four opportunities tie at 28/30.",
+    "Only 37 referenced themes shown, not all 224; small counts below five suppressed separately by class."
+  ]
 }

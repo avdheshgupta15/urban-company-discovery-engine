@@ -39,75 +39,68 @@ def bars(values,title='',footer=''):
     render_progress_chart(values,title=title,footer=footer)
 
 def render_page(page,d):
-    themes=d['themes']; ops=d['opportunities']; rq=d['research_questions']; cov=d['draft_coverage']; raw=d['raw_coverage']; n=d['exploratory']; names={t['theme_id']:t['title'] for t in themes}; ranked=[o for o in ops if 'rank' in o]
+    themes=d['themes']; names={t['theme_id']:t['title'] for t in themes}; ops=d['opportunities']; ranked=sorted((o for o in ops if o['retention_rank'] is not None),key=lambda o:o['retention_rank']); dims=d['dimensions']
+    def refs(keys): return ', '.join(names.get(k,k) for k in keys)
     if page=='Overview':
-        heading('AI Discovery Engine','Understanding customer needs, provider decisions and repeat-booking opportunities.')
-        metrics([('Collected records',d['collected']),('Pilot processed',d['processed']),('Emerging themes',len(themes)),('Research opportunities',len(ops))]); st.progress(d['processed']/d['collected'],text=f"Historical processing coverage: {d['processed']:,}/{d['collected']:,} ({d['processed']/d['collected']:.2%})")
-        st.caption(f"Exploratory reviews: {n} · Formal scale eligibility: {d['formal_eligible']} · Snapshot: {d['as_of']}")
-        st.subheader('Dataset overview'); left,right=st.columns(2)
-        with left:
-            with st.container(border=True):
-                st.markdown('#### Feedback composition'); frame=pd.DataFrame({'Status':['Pilot processed','Not processed'],'Records':[d['processed'],d['not_processed']]}); fig=px.pie(frame,names='Status',values='Records',hole=.65,color_discrete_sequence=[TEAL,'#BCDCD8']); fig.update_traces(textinfo='percent+value'); fig.add_annotation(text=f"{d['collected']:,}",showarrow=False,font=dict(size=26,color=SLATE)); chart(fig); st.caption('Collected does not mean analyzed or authorized.')
-        with right:
-            with st.container(border=True): bars(d['source_counts'],'Feedback sources','The exploratory pilot is Apple App Store only.')
-        left,right=st.columns(2)
-        with left:
-            with st.container(border=True): bars(d['category_metadata'],'Service category metadata','Unknown does not mean no service. Categories cannot be reliably compared.')
-        with right:
-            with st.container(border=True): bars(d['apple_screening'],'Apple scale preparation','Screening does not establish processing permission.')
-        st.subheader('Candidate executive findings')
-        for t in sorted(themes,key=lambda x:x['cited_reviews'],reverse=True)[:4]:
-            with st.container(border=True): st.markdown('#### '+t['title']); st.write(t['description']); st.caption(f"{t['cited_reviews']} distinct cited reviews · not a prevalence estimate")
-        st.subheader('Priority retention hypotheses'); table(ranked[:3],['rank','title','score','cited_reviews'])
+        heading('AI Discovery Engine','Full-scale feedback analysis · V5.2 · November 2026')
+        metrics([('Collected records',d['collected']),('AI processed',d['processed']),('Populated themes',d['populated_themes']),('Product opportunities',len(ops))])
+        st.progress(d['processed']/d['collected'],text=f"Extraction coverage: {d['processed']:,}/{d['collected']:,} ({d['processed']/d['collected']:.2%})")
+        st.caption('Extraction coverage is not accuracy. 21 records excluded for privacy; one was previously processed.')
+        a,b=st.columns(2)
+        with a: bars(d['source_counts'],'Collected sources','Public feedback, not a representative customer sample.')
+        with b: bars({'Original field-level':3277,'Legacy pilot':86,'Secondary paraphrases':121,'Privacy holds':21},'Evidence cohorts','Separate evidence classes.')
+        metrics([('Mapped signals',d['assigned_signals']),('Theme-supporting records',d['theme_support_reviews']),('Research findings',sum(len(q['findings']) for q in d['questions'])),('Estimated scale API cost',f"${d['estimated_scale_cost']:.2f}")])
+        st.subheader('Priority retention hypotheses')
+        table([{'Rank':x['retention_rank'],'Opportunity':x['title'],'Score / 30':x['priority_score'],'Original review support':x['original_union']} for x in ranked],['Rank','Opportunity','Score / 30','Original review support'])
+        st.caption('Four opportunities tie at 28/30. Support is a deduplicated count of reviews assigned to cited themes, not customers or predicted impact.')
     elif page=='Behavioral Insights':
-        heading('Behavioral Insights','Sixteen behavioral dimensions and twelve research questions.')
-        metrics([('Exploratory reviews',n),('Dimensions',len(cov)),('Known draft fields',sum(cov.values())),('Questions addressed',len(rq))]); frame=pd.DataFrame([{'Dimension':label(f),'Original':raw[f],'Reconciled':cov[f]} for f in cov]).sort_values('Reconciled'); fig=px.bar(frame,x=['Original','Reconciled'],y='Dimension',orientation='h',barmode='group',color_discrete_sequence=['#BCDCD8',TEAL],labels={'value':'Reviews with a signal','variable':'Extraction stage'}); fig.update_xaxes(range=[0,n]); chart(fig,570)
-        table([{'Dimension':label(f),'Original':raw[f],'Reconciled':cov[f],'Change':cov[f]-raw[f],'Coverage':percent(cov[f]/n)} for f in cov],['Dimension','Original','Reconciled','Change','Coverage']); st.caption('Field presence does not establish semantic correctness.')
-        st.subheader('Research questions'); states=sorted({q['status'] for q in rq}); selected=st.multiselect('Filter by support status',states,default=states)
-        for q in rq:
-            if q['status'] in selected:
-                with st.expander(f"{q['rq_id']} · {q['title']} — {q['status']}"):
-                    st.write(q['answer']); st.caption('Related themes: '+', '.join(names[k] for k in q['theme_ids'] if k in names))
-    elif page=='Emerging Themes':
-        heading('Emerging Themes','Exploratory patterns and citation breadth, without raw customer excerpts.')
-        tc=d['theme_counts']; metrics([('Theme candidates',tc['candidates']),('Cited reviews',tc['distinct_reviews']),('Evidence excerpts',tc['excerpts']),('Theme–review pairs',tc['theme_review_pairs'])]); st.caption('Multiple excerpts can support the same theme–review pair. These counts are not population prevalence.')
-        bars({t['title']:t['cited_reviews'] for t in themes},'Citation breadth','Distinct cited reviews per candidate theme.')
-        query=st.text_input('Search themes').casefold(); minimum=st.slider('Minimum distinct cited reviews',0,max(t['cited_reviews'] for t in themes),0)
-        for t in themes:
-            if query in t['title'].casefold() and t['cited_reviews']>=minimum:
-                with st.container(border=True): st.markdown('#### '+t['title']); st.write(t['description']); st.caption(f"{t['cited_reviews']} distinct cited reviews · {t['excerpts']} retained excerpts · candidate hypothesis only")
+        heading('Behavioral Insights','Sixteen dimensions and twelve research questions.')
+        metrics([('Dimensions',16),('Field-level known signals',d['known_signals']),('Assigned signals',d['assigned_signals']),('Questions',12)])
+        rows=[{'Dimension':label(f),'Original known':v['ORIGINAL_FIELD']['known'],'Original assigned':v['ORIGINAL_FIELD']['assigned'],'Secondary known':v['SECONDARY_PARAPHRASE']['known'],'Secondary assigned':v['SECONDARY_PARAPHRASE']['assigned']} for f,v in dims.items()]
+        fig=px.bar(pd.DataFrame(rows).sort_values('Original assigned'),x=['Original assigned','Secondary assigned'],y='Dimension',orientation='h',color_discrete_sequence=[TEAL,'#BCDCD8']);chart(fig,560);table(rows,list(rows[0]))
+        st.caption('Advocacy includes negative recommendations contrary to its original positive-only definition; not a positive advocacy metric.')
+        st.subheader('Research questions'); states=sorted({q['status'] for q in d['questions']}); selected=st.multiselect('Support status',states,default=states)
+        for q in d['questions']:
+            if q['status'] not in selected: continue
+            with st.expander(f"{q['id']} · {q['title']} — {label(q['status'])}"):
+                for f in q['findings']:
+                    st.write(f['statement']);st.caption('Themes: '+refs(f['theme_ids']));st.caption(f['limit'])
+                st.write('**Research gap:** '+q['gap']);st.write('**Next research:** '+q['next_research'])
+        st.subheader('Cross-cutting hypotheses')
+        for h in d['hypotheses']:
+            with st.expander(h['hypothesis']): st.caption(refs(h['theme_ids']));st.write(h['validation_needed'])
+    elif page in ('Emerging Themes','Evidence Explorer'):
+        heading(page,'Aggregate evidence explorer · no raw customer text or review IDs.')
+        metrics([('Populated inventory themes',d['populated_themes']),('Referenced themes shown',len(themes)),('Supporting records',d['theme_support_reviews']),('Group assignment',f"{d['assignment_coverage']:.2f}%")])
+        st.info('Only referenced themes are displayed. Small counts below five are suppressed separately by evidence class; blanks do not mean zero.')
+        dim=st.selectbox('Dimension',['All']+sorted({t['dimension'] for t in themes}),format_func=label);query=st.text_input('Search themes').casefold()
+        rows=[{'Theme':t['title'],'Dimension':label(t['dimension']),'Original reviews':t['original'],'Secondary observations':t['secondary'],'Theme reference':t['theme_id']} for t in themes if (dim=='All' or t['dimension']==dim) and query in t['title'].casefold()]
+        table(rows,['Theme','Dimension','Original reviews','Secondary observations','Theme reference'])
+        st.caption('Counts can overlap across dimensions. Assignment completeness is not semantic accuracy.')
+        if page=='Evidence Explorer':
+            st.subheader('Fictional traceability example');st.code('After UC completed my AC servicing, I hired a local plumber for a leaking tap.',language=None);table([{'Dimension':'Previous service','Value':'AC servicing','Evidence':'UC completed my AC servicing'},{'Dimension':'Alternative provider','Value':'Local plumber','Evidence':'I hired a local plumber'},{'Dimension':'Need trigger','Value':'Leaking tap','Evidence':'a leaking tap'}],['Dimension','Value','Evidence']);st.caption('Synthetic illustration, not a real review or live model output.')
     elif page=='Customer Segmentation':
-        heading('Customer Segmentation','Reported repeat signals and attribute coverage, not verified customer cohorts.')
-        repeat=d['repeat_distribution']; labels={'unknown':'Unknown','repeat_reported_timing_unknown':'Reported repeat usage — timing unknown','non_repeat_intention':'Non-repeat intention'}
-        bars({labels.get(k,label(k)):v for k,v in repeat.items()},'Reported repeat signals','Unknown is not churn; no verified 90-day outcomes.')
-        options=list(repeat); selected=st.multiselect('Filter reported repeat signals',options,default=options,format_func=lambda k:labels.get(k,label(k))); metrics([('Selected reviews',sum(repeat[k] for k in selected)),('Exploratory reviews',n)]); table([{'Reported signal':labels.get(k,label(k)),'Reviews':repeat[k],'Share of pilot':percent(repeat[k]/n)} for k in selected],['Reported signal','Reviews','Share of pilot'])
-        st.subheader('Overall segment attribute coverage'); segment=['previous_service','household_type','acquisition_channel','provider_preference']; table([{'Dimension':label(f),'Known':cov[f],'Unknown':n-cov[f]} for f in segment],['Dimension','Known','Unknown']); st.info('The public version does not expose individual attributes or cross-tabs for very small cohorts. City and category comparisons are not supported by the available metadata.')
+        heading(page,'Reported signals, not verified retention cohorts.')
+        bars(d['repeat_distribution'],'Reported repeat status — original field cohort','3,277 original reviews. Unknown is not churn.')
+        table([{'Reported status':k,'Reviews':v,'Share of cohort':percent(v/d['field_cohort'])} for k,v in d['repeat_distribution'].items()],['Reported status','Reviews','Share of cohort'])
+        st.subheader('Attribute coverage');table([{'Dimension':label(k),'Known original':dims[k]['ORIGINAL_FIELD']['known'],'Unknown original':d['field_cohort']-dims[k]['ORIGINAL_FIELD']['known']} for k in ['previous_service','household_type','acquisition_channel','provider_preference']],['Dimension','Known original','Unknown original']);st.info('City, household and acquisition comparisons are not established. Review-level reported timing does not verify distinct 90-day bookings.')
     elif page=='Opportunity Prioritization':
-        heading('Opportunity Prioritization','Ranked hypotheses and proposed experiments, not measured impact.')
-        metrics([('Opportunities',len(ops)),('Retention experiments',len(ranked)),('Safety priorities',1),('Research / operations',2)]); bars({x['title']:x['score'] for x in ranked},'Retention experiment scores','Proposed ordinal planning scores out of 30.'); table(ranked,['rank','title','score','cited_reviews'])
-        tracks=list(dict.fromkeys(x['track'] for x in ops)); selected=st.multiselect('Opportunity track',tracks,default=tracks)
-        for x in ops:
-            if x['track'] in selected:
-                with st.expander(x['title']):
-                    st.caption(x['track']); st.write('**Proposed design:** '+x['experiment']); st.write('**Guardrails / supporting metrics:** '+x['guardrails']); st.write('**Primary metric:** '+('90-day distinct completed subsequent booking rate among eligible anchor customers, treatment versus control.' if 'rank' in x else 'Validate the operational or safety outcome before drawing retention conclusions.')); st.caption('Related theme: '+names[x['theme_id']])
-        st.caption('Safety action is independent of retention ranking. No measured reach or uplift.')
-    elif page=='Evidence Explorer':
-        heading('Evidence Explorer','Public citation-coverage explorer and fictional illustration of field-level traceability.')
-        st.info('No original review text, review identifiers, individual metadata or row-level predictions are bundled in this public version. Source-use clearance remains unverified.')
-        choices=['All themes']+list(names); chosen=st.selectbox('Theme',choices,format_func=lambda k:names.get(k,k)); query=st.text_input('Search candidate themes').casefold(); displayed=[t for t in themes if (chosen=='All themes' or chosen==t['theme_id']) and query in t['title'].casefold()]; table(displayed,['title','cited_reviews','excerpts','description']); st.caption(f'{len(displayed)} matching theme candidates. Counts can overlap across themes.')
-        dimension=st.selectbox('Behavioral dimension',list(cov),format_func=label); metrics([('Original known',raw[dimension]),('Draft known',cov[dimension]),('Draft unknown',n-cov[dimension])]); st.caption('Dimension coverage is across the full pilot, not a theme-by-dimension cross-tab.')
-        st.subheader('How evidence traceability works — fictional examples')
-        demos={'Alternative provider after a completed service':('After UC completed my AC servicing, I hired a local plumber instead for my leaking tap.',[('previous_service','AC servicing','After UC completed my AC servicing'),('alternative_provider','Local plumber','I hired a local plumber instead'),('need_trigger','Leaking tap','my leaking tap'),('repeat_status','alternative_provider_reported','After UC completed my AC servicing, I hired a local plumber instead for my leaking tap.')]),'Aftercare and corrective visit':('UC repaired my washing machine. It broke again the next day and the same repairer returned under warranty.',[('previous_service','Washing machine repair','UC repaired my washing machine.'),('repeat_status','unknown',None),('next_service','unknown',None)]),'Preference without actual alternative use':('UC completed my bathroom cleaning. I prefer local cleaners for flexible schedules, but have not hired one.',[('alternative_provider','Local cleaners','I prefer local cleaners'),('provider_preference','Flexible local cleaners','I prefer local cleaners for flexible schedules'),('off_app_behavior','unknown',None)])}
-        name=st.selectbox('Fictional benchmark scenario',list(demos)); text,rows=demos[name]; st.caption('Synthetic demonstration only — illustrative reference labels, not real evidence or a live model prediction.'); st.code(text,language=None); table([dict(dimension=f,value=v,evidence=e) for f,v,e in rows],['dimension','value','evidence'])
+        heading(page,'Proposed experiments; no measured retention uplift.')
+        metrics([('Opportunities',len(ops)),('Retention experiments',len(ranked)),('Research opportunities',len(ops)-len(ranked)),('Max score',30)])
+        table([{'Rank':x['retention_rank'],'Opportunity':x['title'],'Score':x['priority_score'],'Original review union':x['original_union']} for x in ranked],['Rank','Opportunity','Score','Original review union'])
+        st.caption('Weights: retention relevance 40%, customer impact 20%, evidence breadth 20%, feasibility 20%. Original ordinal scores and ranks retained; tied scores are not distinct priority levels.')
+        for x in ranked+[x for x in ops if x['retention_rank'] is None]:
+            with st.expander(x['title']):
+                st.caption(label(x['track']));st.write('**Proposed intervention:** '+x['intervention']);st.write('**Experiment:** '+x['experiment']);
+                if x['retention_rank'] is not None:
+                    st.write('**Primary metric:** Percentage of eligible customers with a distinct completed subsequent booking within 90 days of an eligible anchor. Exclude redos, warranty and refunds; exclude InstaHelp / quick-service housekeeping as anchor.');st.write('**Guardrails:** '+ '; '.join(x['guardrails']));st.caption('Themes: '+refs(x['theme_ids']));st.caption(f"Original review union: {x['original_union']} · scoring support lower bound: {x['original_support_lower_bound']}")
+                st.write('**Limitations:** '+x['limitations'])
     elif page=='AI Evaluation':
-        heading('AI Evaluation','Provisional real-pilot signal agreement and separate synthetic benchmarks.')
-        e=d['evaluation']; st.subheader('Real-data pilot evaluation'); metrics([(label(k),percent(e[k])) for k in ['precision','recall','f1','presence_accuracy']]); metrics([(k.upper(),e[k]) for k in ['tp','fp','fn','tn']]); table([{**r,'dimension':label(r['dimension']),**{k:percent(r[k]) for k in ['precision','recall','f1']}} for r in e['by_dimension']],['dimension','precision','recall','f1','tp','fp','fn','tn']); st.caption('20 reviews, 320 fields. AI-assisted labels are not independent ground truth; presence agreement does not establish semantic correctness.')
-        b=d['benchmark']; st.subheader('V5.1 synthetic benchmark'); metrics([('Selected checks',f"{b['selected_checks_passed']}/{b['selected_checks_total']}"),('Evidence matches',f"{b['exact_evidence_fields']}/{b['known_fields_checked']}"),('Valid batches',f"{b['batches_passed']}/{b['batches_total']}"),('Generic values',b['generic_values'])]); table([{'Cohort':'Regression','Passed':b['regression_passed'],'Checks':b['regression_total']},{'Cohort':'Unseen','Passed':b['unseen_passed'],'Checks':b['unseen_total']}],['Cohort','Passed','Checks']); st.caption(f"{b['reviews']} fictional reviews; 480 expected fields; {b['initial_tokens']:,} initial tokens. Rerun: {b['reused_checkpoints']} checkpoints reused; {b['rerun_api_calls']} API calls. Partial interruption recovery remains untested."); st.write('Remaining selected-check failures: '+', '.join(label(x) for x in b['remaining_failure_dimensions']))
+        heading(page,'Provisional pilot evaluations and structural scale checks.')
+        e=d['evaluation'];b=d['benchmark'];metrics([(label(k),percent(e[k])) for k in ['precision','recall','f1','presence_accuracy']]);st.caption('20-review pilot; 320 fields; AI-assisted reference, not independent ground truth.');table([{**r,'dimension':label(r['dimension']),**{k:percent(r[k]) for k in ['precision','recall','f1']}} for r in e['by_dimension']],['dimension','precision','recall','f1','tp','fp','fn','tn']);st.subheader('Separate synthetic benchmark');metrics([('Selected checks',f"{b['selected_checks_passed']}/{b['selected_checks_total']}"),('Evidence matches',f"{b['exact_evidence_fields']}/{b['known_fields_checked']}"),('Fictional reviews',b['reviews']),('Rerun API calls',b['rerun_api_calls'])]);st.subheader('Scale assignment completeness');bars({'Initial':d['initial_assignment_coverage'],'Final':d['assignment_coverage']},'Group assignment percentage','Structural coverage, not accuracy.');st.caption('94 unresolved groups; 13 held groups. Independent semantic evaluation remains incomplete.')
     elif page=='Research Gaps & Biases':
-        heading('Research Gaps & Biases','Data readiness, research boundaries and the scaling roadmap.')
-        metrics([('Collected',d['collected']),('Formal eligibility',d['formal_eligible']),('On hold',d['gate_on_hold'])]); bars(d['source_counts'],'Collected source composition','Only the 87-review Apple pilot has been historically extracted.'); bars(d['apple_screening'],'Apple preparation','No new scale extraction completed.')
-        st.subheader('Research limitations')
+        heading(page,'Interpretation boundaries and research priorities.')
         for x in d['limitations']: st.write('• '+x)
-        st.subheader('Next research actions')
-        for x in ['Establish source-use and privacy clearance before further cloud extraction.','Obtain authorized booking telemetry and 90-day follow-up.','Interview sampled returners and silent non-returners.','Obtain independently labeled reference data and test semantic accuracy.','Verify sparse category, city, household and acquisition attributes.']: st.write('• '+x)
-        st.caption('Aggregate-only academic demonstration. No raw review evidence is included.')
+        st.subheader('Editorial and reference audit')
+        for x in d['audit_notes']: st.write('• '+x)
+        st.subheader('Next research');st.write('Obtain authorized booking telemetry and survey returners, silent non-returners and satisfied non-reviewers. Independently label a validation sample. Test proposed interventions before claiming impact.')
