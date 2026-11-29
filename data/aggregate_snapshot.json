@@ -1264,13 +1264,29 @@
     "Theme support is not independent semantic verification.",
     "Public reviews cannot establish actual 90-day retention; no booking telemetry.",
     "55 low-support themes omitted from insight payload; low-frequency themes may still matter.",
-    "Reported scale cost excludes pilot, synthetic and other unaccounted failed requests."
+    "Reported scale cost excludes pilot, synthetic and other unaccounted failed requests.",
+    "The incremental extraction contains classification errors, including repeat intention inferred from dissatisfaction or praise, and InstaHelp-only activity labeled as repeat behavior. Incremental research findings and opportunity rankings are not merged into this snapshot."
   ],
   "audit_notes": [
     "Research report retained 29 findings and 7 hypotheses, with 4 reference audit entries. Three RQ12 statements and one hypothesis lacked theme references.",
     "Dashboard rephrases two RQ04 findings and downgrades that question to partial; two RQ08 findings are qualified. Original reports remain unchanged.",
     "Research opportunity OP07 has no directly relevant cited evidence; presented as an unranked methodological gap without support or score.",
     "Opportunity support is deduplicated across cited original-review themes; original scoring and retention ranks preserved. Four opportunities tie at 28/30.",
-    "Only 37 referenced themes shown, not all 224; small counts below five suppressed separately by class."
-  ]
+    "Only 37 referenced themes shown, not all 224; small counts below five suppressed separately by class.",
+    "Incremental technical demonstration: 50 Apple reviews uploaded, 49 processed, one repeated-text hold; 151 exact-evidence signals mapped to 74 existing themes. Repeat upload added zero records and made zero API calls. Baseline research remains unchanged pending semantic review; incremental estimates exclude earlier failed attempts."
+  ],
+  "incremental_demo": {
+    "registered_records": 3554,
+    "ai_processed_records": 3534,
+    "uploaded_reviews": 50,
+    "new_reviews": 49,
+    "repeated_text_holds": 1,
+    "exact_evidence_signals": 151,
+    "existing_theme_assignments": 151,
+    "existing_themes_touched": 74,
+    "repeat_upload_new_records": 0,
+    "repeat_upload_api_calls": 0,
+    "estimated_incremental_cost_usd": 0.421556,
+    "research_merge_status": "NOT_MERGED_SEMANTIC_REVIEW_PENDING"
+  }
 }

@@ -46,6 +46,10 @@ def render_page(page,d):
         metrics([('Collected records',d['collected']),('AI processed',d['processed']),('Populated themes',d['populated_themes']),('Product opportunities',len(ops))])
         st.progress(d['processed']/d['collected'],text=f"Extraction coverage: {d['processed']:,}/{d['collected']:,} ({d['processed']/d['collected']:.2%})")
         st.caption('Extraction coverage is not accuracy. 21 records excluded for privacy; one was previously processed.')
+        inc=d.get('incremental_demo')
+        if inc:
+            st.caption(f"Incremental master workflow: {inc['registered_records']:,} registered records; {inc['ai_processed_records']:,} AI processed in total. {inc['new_reviews']} fresh Apple reviews processed, {inc['exact_evidence_signals']} exact-evidence signals; repeat upload added {inc['repeat_upload_new_records']} records with {inc['repeat_upload_api_calls']} API calls. Charts, findings and rankings below retain the 3,505-record research baseline pending semantic review.")
+
         a,b=st.columns(2)
         with a: bars(d['source_counts'],'Collected sources','Public feedback, not a representative customer sample.')
         with b: bars({'Original field-level':3277,'Legacy pilot':86,'Secondary paraphrases':121,'Privacy holds':21},'Evidence cohorts','Separate evidence classes.')
