@@ -81,7 +81,8 @@ def render_page(page,d):
             with st.expander(h['hypothesis']): st.caption(refs(h['theme_ids']));st.write(h['validation_needed'])
     elif page in ('Emerging Themes','Evidence Explorer'):
         heading(page,'Aggregate evidence explorer · no raw customer text or review IDs.')
-        metrics([('Populated inventory themes',d['populated_themes']),('Referenced themes shown',len(themes)),('Supporting records',d['theme_support_reviews']),('Group assignment',f"{d['assignment_coverage']:.2f}%")])
+        metrics([('Populated inventory themes',d['populated_themes']),('Referenced themes shown',len(themes)),('Supporting records',d['theme_support_reviews']),('Screened group coverage',f"{d['coverage_metrics']['screened_group_assignment_coverage_pct']:.2f}%")])
+        st.caption(f"Overall signal coverage: {d['coverage_metrics']['overall_signal_assignment_coverage_pct']:.4f}% (8,464 / 8,620); screened signal coverage: {d['coverage_metrics']['screened_signal_assignment_coverage_pct']:.4f}% (8,464 / 8,560); screened group coverage: {d['coverage_metrics']['screened_group_assignment_coverage_pct']:.4f}% (6,713 / 6,807). Assignment coverage does not establish semantic accuracy.")
         st.info('Only referenced themes are displayed. Small counts below five are suppressed separately by evidence class; blanks do not mean zero.')
         dim=st.selectbox('Dimension',['All']+sorted({t['dimension'] for t in themes}),format_func=label);query=st.text_input('Search themes').casefold()
         rows=[{'Theme':t['title'],'Dimension':label(t['dimension']),'Original reviews':t['original'],'Secondary observations':t['secondary'],'Theme reference':t['theme_id']} for t in themes if (dim=='All' or t['dimension']==dim) and query in t['title'].casefold()]
@@ -108,6 +109,9 @@ def render_page(page,d):
     elif page=='AI Evaluation':
         heading(page,'Provisional pilot evaluations and structural scale checks.')
         e=d['evaluation'];b=d['benchmark'];metrics([(label(k),percent(e[k])) for k in ['precision','recall','f1','presence_accuracy']]);st.caption('20-review pilot; 320 fields; AI-assisted reference, not independent ground truth.');table([{**r,'dimension':label(r['dimension']),**{k:percent(r[k]) for k in ['precision','recall','f1']}} for r in e['by_dimension']],['dimension','precision','recall','f1','tp','fp','fn','tn']);st.subheader('Separate synthetic benchmark');metrics([('Selected checks',f"{b['selected_checks_passed']}/{b['selected_checks_total']}"),('Evidence matches',f"{b['exact_evidence_fields']}/{b['known_fields_checked']}"),('Fictional reviews',b['reviews']),('Rerun API calls',b['rerun_api_calls'])]);st.subheader('Scale assignment completeness');bars({'Initial':d['initial_assignment_coverage'],'Final':d['assignment_coverage']},'Group assignment percentage','Structural coverage, not accuracy.');st.caption('94 unresolved groups; 13 held groups. Independent semantic evaluation remains incomplete.')
+
+        from research_pages.discovery_evaluation import render_discovery_evaluation
+        render_discovery_evaluation()
     elif page=='Research Gaps & Biases':
         heading(page,'Interpretation boundaries and research priorities.')
         for x in d['limitations']: st.write('• '+x)

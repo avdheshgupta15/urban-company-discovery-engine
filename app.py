@@ -368,11 +368,75 @@ with st.sidebar:
         unsafe_allow_html=True
     )
 
-    st.markdown("**AI model:** GPT-4.1")
-    st.markdown("**Backend:** n8n")
+    st.markdown("**Extraction model:** GPT-4.1")
+    st.markdown("**Discovery AI:** OpenAI · Research RAG")
+    st.markdown("**Backend:** n8n + Python")
     st.markdown("**Frontend:** Streamlit")
-    st.caption("Scale: V5.2 • Pilot benchmark: V5.1")
-    st.caption("Public aggregate snapshot · No API requests")
+
+    st.caption("Research pipeline: V5.2")
+    st.caption("Extraction benchmark: V5.1")
+
+    import os as _engine_os
+
+    if _engine_os.environ.get("UC_DISCOVERY_AI_MODE") == "cloud_v8":
+
+        st.caption("Discovery chatbot: V8.0 Cloud")
+        st.caption("Retrieval: Semantic planning + lexical search")
+        st.caption("Access: Public research assistant")
+        st.caption("20 questions per session")
+
+        if (
+            _engine_os.environ.get("OPENAI_API_KEY")
+            and _engine_os.environ.get("UPSTASH_REDIS_REST_URL")
+            and _engine_os.environ.get("UPSTASH_REDIS_REST_TOKEN")
+        ):
+
+            st.caption("OpenAI configured · Subject to budget and availability")
+
+        else:
+
+            st.caption("Current mode: Local research fallback")
+
+    elif _engine_os.environ.get("UC_DISCOVERY_AI_MODE") == "local_v7":
+
+        st.caption("Discovery chatbot: V7.6")
+
+        try:
+
+            from ai_engine.flexible_discovery_v7 import (
+                PersistentBudget
+            )
+
+            from decimal import Decimal
+
+            _balance = PersistentBudget().remaining()
+
+            if _balance < Decimal("0.013"):
+
+                st.caption("Current mode: Local research fallback")
+
+            elif not _engine_os.environ.get("OPENAI_API_KEY"):
+
+                st.caption("Current mode: Local research fallback")
+
+            else:
+
+                st.caption("Current mode: OpenAI available, subject to screening and budget")
+
+        except Exception:
+
+            st.caption("Live engine status unavailable")
+
+    elif _engine_os.environ.get("UC_DISCOVERY_AI_MODE") == "local_v5":
+
+        st.caption("Discovery chatbot: V5")
+        st.caption("Current mode: Private local research")
+
+    else:
+
+        st.caption("Discovery chatbot: Demonstration interface")
+        st.caption("Current mode: Dashboard demonstration")
+        st.caption("Private research chat disabled")
     st.caption("Unofficial student project; not affiliated with Urban Company.")
     if st.button("Refresh snapshot", icon=":material/refresh:", use_container_width=True):
         st.rerun()
@@ -381,3 +445,16 @@ render_page(st.session_state.active_page, reports)
 st.download_button("Download aggregate research summary", json.dumps(reports, indent=2), file_name="UC_Public_Aggregate_Summary.json", mime="application/json")
 st.divider()
 st.caption("Urban Company | AI Discovery Engine · Graduation Project · Unofficial academic prototype · Exploratory Research · n8n + Streamlit")
+
+
+# ==================================================
+# SHARED DISCOVERY AI CHATBOT
+# ==================================================
+
+from research_pages.discovery_chatbot import (
+    render_discovery_chatbot
+)
+
+render_discovery_chatbot(
+    st.session_state.active_page
+)

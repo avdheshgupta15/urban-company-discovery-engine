@@ -5,3 +5,13 @@ __pycache__/
 .streamlit/secrets.toml
 .n8n-files/
 .DS_Store
+
+# Private research and credentials
+ai_engine/
+requirements-private.txt
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.pem
+*.key
+.env.*

@@ -1,0 +1,574 @@
+{
+  "version": "8.0-candidate",
+  "status": "USER_AUTHORIZED_PENDING_CLOUD_VALIDATION",
+  "scope": "Minimized aggregate academic research",
+  "documents": [
+    {
+      "document_id": "RQ01",
+      "category": "research_question",
+      "title": "Post-service expectations",
+      "content": {
+        "findings": [
+          {
+            "statement": "Reviews express expectations for accessible, responsive, and effective customer support after service completion.",
+            "limitation": ""
+          },
+          {
+            "statement": "There are reported requests for compensation, refunds, or credits due to service failures or inconvenience.",
+            "limitation": ""
+          },
+          {
+            "statement": "Users desire booking flexibility, including rescheduling, cancellation without penalty, and the ability to choose preferred professionals.",
+            "limitation": ""
+          },
+          {
+            "statement": "Expectations for timely service completion, reliability, and clear communication are reported.",
+            "limitation": ""
+          }
+        ],
+        "status": "EXPLORATORY_SUPPORTED",
+        "gap": "No direct observation of silent non-returners' expectations; positive expectations may be underreported.",
+        "next_research": "Survey silent non-returners and satisfied users for a balanced view of post-service expectations."
+      }
+    },
+    {
+      "document_id": "RQ02",
+      "category": "research_question",
+      "title": "Need triggers",
+      "content": {
+        "findings": [
+          {
+            "statement": "Appliance malfunction or repair needs appear as a trigger for service requests.",
+            "limitation": ""
+          },
+          {
+            "statement": "Cleaning and deep cleaning needs, including event or guest preparation, are cited as triggers.",
+            "limitation": ""
+          },
+          {
+            "statement": "AC service and cooling issues are a common reason for booking.",
+            "limitation": ""
+          },
+          {
+            "statement": "Festive and event-driven needs also prompt service requests.",
+            "limitation": ""
+          }
+        ],
+        "status": "EXPLORATORY_SUPPORTED",
+        "gap": "Limited insight into triggers for silent non-returners or less vocal segments.",
+        "next_research": "Conduct targeted interviews to uncover latent or unexpressed need triggers."
+      }
+    },
+    {
+      "document_id": "RQ03",
+      "category": "research_question",
+      "title": "Need timing",
+      "content": {
+        "findings": [
+          {
+            "statement": "Immediate or urgent need is a common timing for service requests.",
+            "limitation": ""
+          },
+          {
+            "statement": "Specific date and time requests, as well as event-driven timing, are mentioned.",
+            "limitation": ""
+          },
+          {
+            "statement": "Some users express a preference for flexible or on-demand timing.",
+            "limitation": ""
+          }
+        ],
+        "status": "EXPLORATORY_SUPPORTED",
+        "gap": "No direct evidence on timing preferences of silent non-returners or those who do not leave reviews.",
+        "next_research": "Survey a broader user base to validate timing preferences and constraints."
+      }
+    },
+    {
+      "document_id": "RQ04",
+      "category": "research_question",
+      "title": "Subsequent services",
+      "content": {
+        "findings": [
+          {
+            "statement": "Appliance repair and cleaning appear as separate subsequent-service themes.",
+            "limitation": ""
+          },
+          {
+            "statement": "AC services and cleaning appear as separate subsequent-service themes.",
+            "limitation": ""
+          }
+        ],
+        "status": "PARTIAL",
+        "gap": "No data on actual booking sequences or cross-category retention.",
+        "next_research": "Analyze transaction logs to verify cross-category repeat patterns."
+      }
+    },
+    {
+      "document_id": "RQ05",
+      "category": "research_question",
+      "title": "Repeat reasons",
+      "content": {
+        "findings": [
+          {
+            "statement": "Service satisfaction and quality appear among reported reasons for actual or intended repeat.",
+            "limitation": ""
+          },
+          {
+            "statement": "Convenience and ease of use motivate repeat intentions.",
+            "limitation": ""
+          },
+          {
+            "statement": "Preference for specific professionals or consistency in providers is a reported repeat motivation.",
+            "limitation": ""
+          }
+        ],
+        "status": "EXPLORATORY_SUPPORTED",
+        "gap": "Limited data on repeat motivations among silent or dissatisfied non-returners.",
+        "next_research": "Qualitative interviews with both repeaters and non-repeaters to deepen understanding of motivations."
+      }
+    },
+    {
+      "document_id": "RQ06",
+      "category": "research_question",
+      "title": "Repeat barriers",
+      "content": {
+        "findings": [
+          {
+            "statement": "Customer support and resolution issues appear among reported barriers to repeat.",
+            "limitation": ""
+          },
+          {
+            "statement": "High, unjustified, or non-transparent charges are reported as barriers to repeat usage.",
+            "limitation": ""
+          },
+          {
+            "statement": "Booking, scheduling, and availability barriers are cited.",
+            "limitation": ""
+          },
+          {
+            "statement": "Service quality and professionalism concerns also appear among reported repeat barriers.",
+            "limitation": ""
+          }
+        ],
+        "status": "EXPLORATORY_SUPPORTED",
+        "gap": "No direct input from users who silently churn without leaving reviews.",
+        "next_research": "Track silent churners via app analytics and follow up with targeted surveys."
+      }
+    },
+    {
+      "document_id": "RQ07",
+      "category": "research_question",
+      "title": "Alternatives and off-app behavior",
+      "content": {
+        "findings": [
+          {
+            "statement": "Local and informal service providers appear among mentioned alternatives.",
+            "limitation": ""
+          },
+          {
+            "statement": "Competing online platforms and brand-authorized service centers are also considered as alternatives.",
+            "limitation": ""
+          },
+          {
+            "statement": "DIY and alternative-provider themes appear in off-app classifications; the latter includes intentions and cannot establish actual switching.",
+            "limitation": ""
+          }
+        ],
+        "status": "EXPLORATORY_SUPPORTED",
+        "gap": "No direct measurement of actual off-app transactions or provider switching rates.",
+        "next_research": "Link review data with transaction records and conduct follow-up interviews."
+      }
+    },
+    {
+      "document_id": "RQ08",
+      "category": "research_question",
+      "title": "Reported repeat segments",
+      "content": {
+        "findings": [
+          {
+            "statement": "Service satisfaction appears in reviews expressing positive repeat intentions. Preference for a particular professional is a candidate relationship.",
+            "limitation": "Reported intentions do not establish actual repeat behaviour or causality."
+          },
+          {
+            "statement": "Customer support problems and pricing concerns appear in reviews expressing non-repeat intentions.",
+            "limitation": "These are exploratory observations, not representative customer segment rates."
+          }
+        ],
+        "status": "PARTIAL",
+        "gap": "Silent non-returners and those with unknown repeat status are not directly compared.",
+        "next_research": "Expand segmentation analysis with direct user surveys and behavioral data."
+      }
+    },
+    {
+      "document_id": "RQ09",
+      "category": "research_question",
+      "title": "Category and city",
+      "content": {
+        "findings": [],
+        "status": "INSUFFICIENT",
+        "gap": "No city-level or robust service category comparison data is provided.",
+        "next_research": "Collect and analyze city- and category-specific data for comparative insights."
+      }
+    },
+    {
+      "document_id": "RQ10",
+      "category": "research_question",
+      "title": "Household and acquisition",
+      "content": {
+        "findings": [],
+        "status": "INSUFFICIENT",
+        "gap": "No cross-tabulated or segment-level data on household type or acquisition channel is available.",
+        "next_research": "Gather structured data on household and acquisition segments for analysis."
+      }
+    },
+    {
+      "document_id": "RQ11",
+      "category": "research_question",
+      "title": "Unmet needs",
+      "content": {
+        "findings": [
+          {
+            "statement": "Customer support accessibility and effectiveness appear among reported unmet needs.",
+            "limitation": ""
+          },
+          {
+            "statement": "Booking reliability and availability appear among reported unmet needs.",
+            "limitation": ""
+          },
+          {
+            "statement": "Pricing transparency and fairness are recurring concerns.",
+            "limitation": ""
+          },
+          {
+            "statement": "Service quality and professionalism are cited as unmet needs.",
+            "limitation": ""
+          }
+        ],
+        "status": "EXPLORATORY_SUPPORTED",
+        "gap": "No direct input from users who do not leave reviews or silently churn.",
+        "next_research": "Survey silent non-returners and satisfied users to validate unmet needs."
+      }
+    },
+    {
+      "document_id": "RQ12",
+      "category": "research_question",
+      "title": "Bias and silent non-returners",
+      "content": {
+        "findings": [
+          {
+            "statement": "Public reviews are self-selected and may overrepresent negative experiences. Silent non-returners and satisfied non-reviewers are not directly observed.",
+            "limitation": "The available evidence cannot establish the magnitude of population-level bias."
+          }
+        ],
+        "status": "PARTIAL",
+        "gap": "No direct data on silent non-returners or unbiased population rates.",
+        "next_research": "Combine review analytics with behavioral data and targeted surveys to address bias."
+      }
+    },
+    {
+      "document_id": "OP01",
+      "category": "opportunity",
+      "title": "Improve Customer Support Accessibility and Resolution",
+      "content": {
+        "title": "Improve Customer Support Accessibility and Resolution",
+        "track": "RETENTION_EXPERIMENT",
+        "intervention": "Introduce a prioritized human support escalation option for post-service issues within the app.",
+        "experiment": "Randomized controlled trial: eligible anchor-booking customers with post-service issues are randomly assigned to receive either standard support or enhanced human escalation. Denominator: eligible customers (one qualifying anchor per customer in the analysis cohort) with a post-service issue. Assignment unit: customer. Guardrails: no increase in complaint resolution time, no negative impact on CSAT.",
+        "guardrails": [
+          "No increase in complaint resolution time",
+          "No negative impact on CSAT"
+        ],
+        "limitations": "May not address silent non-returners who do not contact support; support improvements may not scale cost-effectively."
+      }
+    },
+    {
+      "document_id": "OP02",
+      "category": "opportunity",
+      "title": "Increase Pricing Transparency and Fairness",
+      "content": {
+        "title": "Increase Pricing Transparency and Fairness",
+        "track": "RETENTION_EXPERIMENT",
+        "intervention": "Display detailed price breakdowns and highlight price guarantees before booking confirmation.",
+        "experiment": "Randomized controlled trial: eligible anchor-booking customers are randomly assigned to see either standard pricing or enhanced transparent pricing. Denominator: eligible customers (one qualifying anchor per customer in the analysis cohort). Assignment unit: customer. Guardrails: no decrease in average order value, no increase in booking abandonment.",
+        "guardrails": [
+          "No decrease in average order value",
+          "No increase in booking abandonment"
+        ],
+        "limitations": "Pricing transparency may not address all value concerns; may not impact highly price-sensitive segments. Randomize before exposure to pricing changes; avoid conditioning analysis on post-treatment completion.",
+        "experiment_safeguard": "Define eligibility before treatment exposure. Randomize customers before exposure to pricing changes. Do not condition the primary analysis on booking completion affected by treatment. Finalize the estimand and denominator before launch."
+      }
+    },
+    {
+      "document_id": "OP03",
+      "category": "opportunity",
+      "title": "Enhance Booking Reliability and Availability",
+      "content": {
+        "title": "Enhance Booking Reliability and Availability",
+        "track": "RETENTION_EXPERIMENT",
+        "intervention": "Implement overbooking buffers and real-time slot availability updates to reduce cancellations and unfulfilled bookings.",
+        "experiment": "Randomized controlled trial: eligible anchor-booking customers are randomly assigned to standard or enhanced booking reliability features. Denominator: eligible customers (one qualifying anchor per customer in the analysis cohort). Assignment unit: customer. Guardrails: no increase in operational cost per booking, no negative impact on provider utilization.",
+        "guardrails": [
+          "No increase in operational cost per booking",
+          "No negative impact on provider utilization"
+        ],
+        "limitations": "Operational changes may require provider cooperation; may not address all causes of booking failure."
+      }
+    },
+    {
+      "document_id": "OP04",
+      "category": "opportunity",
+      "title": "Pilot Service Quality and Professionalism Initiatives",
+      "content": {
+        "title": "Pilot Service Quality and Professionalism Initiatives",
+        "track": "RETENTION_EXPERIMENT",
+        "intervention": "Introduce targeted quality training and post-service quality checks for select providers.",
+        "experiment": "Randomize eligible providers to standard practice or enhanced quality training and quality checks. Evaluate eligible customers associated with the assigned provider groups under a prespecified analysis plan. Account for provider-level clustering and treatment assignment in statistical analysis.",
+        "guardrails": [
+          "No increase in complaint rates",
+          "No negative impact on provider retention"
+        ],
+        "limitations": "Quality improvements may take time to reflect in repeat rates; provider-level assignment may dilute effect size.",
+        "experiment_safeguard": "Assignment unit: provider. Account for clustering, provider availability and potential contamination."
+      }
+    },
+    {
+      "document_id": "OP07",
+      "category": "opportunity",
+      "title": "Research: Understand Silent Non-Returners and Satisfied Non-Reviewers",
+      "content": {
+        "title": "Research: Understand Silent Non-Returners and Satisfied Non-Reviewers",
+        "track": "RESEARCH",
+        "intervention": "Conduct targeted surveys and behavioral analysis of customers who do not return or do not leave reviews after anchor bookings.",
+        "experiment": "Not applicable (research track).",
+        "guardrails": [],
+        "limitations": "Survey response bias; may not reach all silent non-returners. Cited next-service themes do not establish silent non-returner behavior; this is a methodological research gap."
+      }
+    },
+    {
+      "document_id": "OP05",
+      "category": "opportunity",
+      "title": "Enable Preferred Professional Rebooking",
+      "content": {
+        "title": "Enable Preferred Professional Rebooking",
+        "track": "RETENTION_EXPERIMENT",
+        "intervention": "Add a 'Rebook Preferred Professional' feature for eligible repeatable services.",
+        "experiment": "Randomized controlled trial: eligible anchor-booking customers are randomly assigned to standard or preferred professional rebooking feature. Denominator: eligible customers (one qualifying anchor per customer in the analysis cohort) in repeatable categories. Assignment unit: customer. Guardrails: no negative impact on provider fairness, no increase in booking failures.",
+        "guardrails": [
+          "No negative impact on provider fairness",
+          "No increase in booking failures"
+        ],
+        "limitations": "Provider availability may limit feature effectiveness; not all categories support repeat with same professional."
+      }
+    },
+    {
+      "document_id": "OP06",
+      "category": "opportunity",
+      "title": "Expand Flexible and On-Demand Booking Options",
+      "content": {
+        "title": "Expand Flexible and On-Demand Booking Options",
+        "track": "RETENTION_EXPERIMENT",
+        "intervention": "Pilot an 'Express Booking' option for select categories with guaranteed rapid response.",
+        "experiment": "Randomized controlled trial: eligible anchor-booking customers are randomly assigned to standard or express booking option. Denominator: eligible customers (one qualifying anchor per customer in the analysis cohort) in urgent-need categories. Assignment unit: customer. Guardrails: no increase in provider no-shows, no negative impact on standard booking fulfillment.",
+        "guardrails": [
+          "No increase in provider no-shows",
+          "No negative impact on standard booking fulfillment"
+        ],
+        "limitations": "Provider capacity may constrain rapid response; may not be feasible in all locations or categories."
+      }
+    },
+    {
+      "document_id": "OP08",
+      "category": "opportunity",
+      "title": "Target Retention Offers to Users Mentioning Alternatives or Off-App Actions",
+      "content": {
+        "title": "Target Retention Offers to Users Mentioning Alternatives or Off-App Actions",
+        "track": "RETENTION_EXPERIMENT",
+        "intervention": "Use authorized, consented first-party signals to identify eligible customers for a controlled retention-offer experiment. Do not identify or target individuals using public-review identities.",
+        "experiment": "Randomized controlled trial: eligible anchor-booking customers mentioning alternatives are randomly assigned to receive targeted offers or not. Denominator: eligible customers (one qualifying anchor per customer in the analysis cohort) with alternative/off-app mentions. Assignment unit: customer. Guardrails: no negative impact on margin, no increase in fraudulent redemptions.",
+        "guardrails": [
+          "No negative impact on margin",
+          "No increase in fraudulent redemptions"
+        ],
+        "limitations": "Identification of alternative mentions may be incomplete; offer effectiveness may vary by segment. Use only consented first-party signals to identify eligible participants, not public-review identities.",
+        "experiment_safeguard": "Use consented first-party signals only. Public-review identities must not be used for targeting or eligibility determination."
+      }
+    }
+  ],
+  "numerical_facts": [
+    {
+      "fact_id": "OVERVIEW.collected",
+      "metric_name": "Collected research records",
+      "value": 3505,
+      "unit": "records",
+      "cohort": "Historical research snapshot, 2026-11-29",
+      "numerator": null,
+      "denominator": null,
+      "source_document_id": "OVERVIEW_001",
+      "interpretation_limits": [
+        "Counts represent research records or reviews, not unique customers.",
+        "Underlying source authenticity and semantic accuracy remain unverified.",
+        "No verified 90-day retention inference."
+      ],
+      "locally_verified": true,
+      "confirmed_90_day_retention": false
+    },
+    {
+      "fact_id": "OVERVIEW.processed",
+      "metric_name": "Processed research records",
+      "value": 3485,
+      "unit": "records",
+      "cohort": "Historical research snapshot, 2026-11-29",
+      "numerator": null,
+      "denominator": null,
+      "source_document_id": "OVERVIEW_001",
+      "interpretation_limits": [
+        "Counts represent research records or reviews, not unique customers.",
+        "Underlying source authenticity and semantic accuracy remain unverified.",
+        "No verified 90-day retention inference."
+      ],
+      "locally_verified": true,
+      "confirmed_90_day_retention": false
+    },
+    {
+      "fact_id": "OVERVIEW.exploratory",
+      "metric_name": "Exploratory observations",
+      "value": 3484,
+      "unit": "records",
+      "cohort": "Historical research snapshot, 2026-11-29",
+      "numerator": null,
+      "denominator": null,
+      "source_document_id": "OVERVIEW_001",
+      "interpretation_limits": [
+        "Counts represent research records or reviews, not unique customers.",
+        "Underlying source authenticity and semantic accuracy remain unverified.",
+        "No verified 90-day retention inference."
+      ],
+      "locally_verified": true,
+      "confirmed_90_day_retention": false
+    },
+    {
+      "fact_id": "OPPORTUNITY.highest_priority_score",
+      "metric_name": "Highest recorded retention opportunity score",
+      "value": 28,
+      "unit": "score points",
+      "cohort": "Ranked historical retention experiments",
+      "numerator": null,
+      "denominator": null,
+      "source_document_id": "OP01",
+      "interpretation_limits": [
+        "Priority scores do not measure actual retention uplift.",
+        "All tied opportunities must be preserved."
+      ],
+      "locally_verified": true,
+      "confirmed_90_day_retention": false
+    },
+    {
+      "fact_id": "COVERAGE.overall_signal_assignment_coverage_pct",
+      "metric_name": "Overall signal assignment coverage",
+      "value": 98.1903,
+      "unit": "percent",
+      "cohort": "Historical theme assignment reconciliation",
+      "numerator": 8464,
+      "denominator": 8620,
+      "source_document_id": "OVERVIEW_001",
+      "interpretation_limits": [
+        "Assignment coverage is not semantic classification accuracy.",
+        "Use the explicitly stated denominator.",
+        "Dashboard and knowledge base correction remain pending."
+      ],
+      "locally_verified": true,
+      "confirmed_90_day_retention": false
+    },
+    {
+      "fact_id": "COVERAGE.screened_signal_assignment_coverage_pct",
+      "metric_name": "Screened signal assignment coverage",
+      "value": 98.8785,
+      "unit": "percent",
+      "cohort": "Historical theme assignment reconciliation",
+      "numerator": 8464,
+      "denominator": 8560,
+      "source_document_id": "OVERVIEW_001",
+      "interpretation_limits": [
+        "Assignment coverage is not semantic classification accuracy.",
+        "Use the explicitly stated denominator.",
+        "Dashboard and knowledge base correction remain pending."
+      ],
+      "locally_verified": true,
+      "confirmed_90_day_retention": false
+    },
+    {
+      "fact_id": "OPPORTUNITY.highest_score_tie_count",
+      "metric_name": "Number of opportunities tied at highest score",
+      "value": 4,
+      "unit": "opportunities",
+      "cohort": "Ranked historical retention experiments",
+      "numerator": null,
+      "denominator": null,
+      "source_document_id": "OP01",
+      "interpretation_limits": [
+        "Do not infer distinct priority scores from retention ranking order."
+      ],
+      "locally_verified": true,
+      "confirmed_90_day_retention": false
+    },
+    {
+      "fact_id": "OPPORTUNITY.maximum_possible_score",
+      "metric_name": "Maximum possible weighted opportunity score",
+      "value": 30,
+      "unit": "score points",
+      "cohort": "Historical opportunity scoring rubric",
+      "numerator": null,
+      "denominator": null,
+      "source_document_id": "OP01",
+      "interpretation_limits": [
+        "Maximum possible score, not observed score.",
+        "Priority scores are hypotheses.",
+        "Does not measure verified retention uplift."
+      ],
+      "locally_verified": true,
+      "confirmed_90_day_retention": false
+    },
+    {
+      "fact_id": "COVERAGE.screened_group_assignment_coverage_pct",
+      "metric_name": "Screened group assignment coverage",
+      "value": 98.6191,
+      "unit": "percent",
+      "cohort": "Historical theme assignment reconciliation",
+      "numerator": 6713,
+      "denominator": 6807,
+      "source_document_id": "OVERVIEW_001",
+      "interpretation_limits": [
+        "This is historical screened group assignment coverage.",
+        "The numerator is 6713 assigned screened groups.",
+        "The denominator is 6807 screened groups.",
+        "Do not interpret this as overall signal coverage.",
+        "Assignment coverage is not semantic classification accuracy or customer retention."
+      ],
+      "locally_verified": true,
+      "confirmed_90_day_retention": false
+    }
+  ],
+  "fact_aliases": {
+    "COVERAGE.historical_screened_group_coverage": "COVERAGE.screened_group_assignment_coverage_pct"
+  },
+  "mandatory_qualifications": [
+    "This is exploratory secondary research.",
+    "Research records are not unique customers.",
+    "Source authenticity and semantic accuracy are not independently established.",
+    "Reported intentions do not establish actual repeat bookings or switching.",
+    "Product opportunities are hypotheses, not demonstrated business outcomes.",
+    "Actual 90-day transactional retention is unavailable.",
+    "Do not infer population-level or causal conclusions.",
+    "Do not infer numerical rankings from qualitative findings.",
+    "Do not invent customer counts, percentages or uplift.",
+    "Use only consented and authorized data for future customer-level research.",
+    "Product experiments are proposals, not completed or validated interventions."
+  ],
+  "retention_outcome_definition": "The anchor booking is the first completed booking in a month in a core service category, excluding Quick-service housekeeping and InstaHelp. A repeat is a later qualifying completed service in any category within 90 days of the anchor. Exclude redos, warranty visits and refunds. For experiments, establish eligibility and the analysis denominator before treatment exposure. Do not condition on treatment-affected completion. Actual retention measurement requires authorized transactional data.",
+  "raw_reviews_included": false,
+  "customer_identities_included": false,
+  "confirmed_90_day_retention": false,
+  "public_hosting_user_authorized": true,
+  "source_permissions_independently_verified": false,
+  "production_validation_completed": false
+}

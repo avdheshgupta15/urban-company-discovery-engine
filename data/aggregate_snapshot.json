@@ -1288,5 +1288,28 @@
     "repeat_upload_api_calls": 0,
     "estimated_incremental_cost_usd": 0.421556,
     "research_merge_status": "NOT_MERGED_SEMANTIC_REVIEW_PENDING"
-  }
+  },
+  "metric_definition_version": "2.0",
+  "assignment_coverage_definition": "SCREENED_GROUP_ASSIGNMENT_COVERAGE",
+  "coverage_metrics": {
+    "overall_signal_assignment_coverage_pct": 98.1903,
+    "screened_signal_assignment_coverage_pct": 98.8785,
+    "screened_group_assignment_coverage_pct": 98.6191
+  },
+  "signal_counts": {
+    "total": 8620,
+    "screened": 8560,
+    "assigned": 8464,
+    "screened_unassigned": 96,
+    "held": 60
+  },
+  "group_counts": {
+    "total": 6820,
+    "screened": 6807,
+    "assigned": 6713,
+    "screened_unassigned": 94,
+    "held": 13
+  },
+  "initial_assignment_coverage_status": "UNRECONCILED_DO_NOT_USE",
+  "assignment_coverage_semantic_accuracy_verified": false
 }
