@@ -37,14 +37,19 @@ st.markdown("""
     background-color: #F2F5F7;
 }
 
+/* Keep the workspace anchored to the left of the available main area. */
+[data-testid="stMainBlockContainer"],
 .block-container {
     padding-top: 4.5rem;
     padding-bottom: 2rem;
     max-width: none;
     width: 100%;
     box-sizing: border-box;
-    padding-left: clamp(1rem, 3vw, 3rem);
-    padding-right: clamp(1rem, 3vw, 3rem);
+    margin-left: 0;
+    margin-right: auto;
+    padding-left: clamp(0.75rem, 1.5vw, 1.5rem);
+    padding-right: clamp(0.75rem, 1.5vw, 1.5rem);
+    text-align: left;
 }
 
 [data-testid="stSidebar"] {
@@ -103,9 +108,15 @@ st.markdown("""
     border-radius: 7px;
     border: none;
     justify-content: flex-start;
+    text-align: left;
     padding: 9px 12px;
     font-size: 14px;
     box-shadow: none;
+}
+
+[data-testid="stSidebar"] .stButton > button [data-testid="stMarkdownContainer"] {
+    text-align: left;
+    min-width: 0;
 }
 
 [data-testid="stSidebar"]
