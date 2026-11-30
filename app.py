@@ -114,9 +114,31 @@ st.markdown("""
     box-shadow: none;
 }
 
-[data-testid="stSidebar"] .stButton > button [data-testid="stMarkdownContainer"] {
-    text-align: left;
+/* Align both the native button and Streamlit's nested icon/label row. */
+[data-testid="stSidebar"] .stButton > button {
+    justify-content: flex-start !important;
+    text-align: left !important;
+}
+[data-testid="stSidebar"] .stButton > button > div {
+    width: 100%;
     min-width: 0;
+    justify-content: flex-start !important;
+    text-align: left !important;
+    gap: 10px;
+}
+[data-testid="stSidebar"] .stButton > button [data-testid="stMarkdownContainer"] {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: left !important;
+}
+[data-testid="stSidebar"] .stButton > button [data-testid="stMarkdownContainer"] p {
+    text-align: left !important;
+    margin: 0;
+    white-space: normal;
+}
+[data-testid="stSidebar"] .stButton > button [data-testid="stIconMaterial"],
+[data-testid="stSidebar"] .stButton > button [data-testid="stMarkdownContainer"] + span {
+    flex: 0 0 auto;
 }
 
 [data-testid="stSidebar"]
