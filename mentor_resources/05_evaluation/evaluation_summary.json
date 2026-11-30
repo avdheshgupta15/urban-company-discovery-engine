@@ -1,0 +1,74 @@
+{
+  "document_type": "Historical evaluation summary",
+  "independent_validation_completed": false,
+  "new_ai_calls": 0,
+  "extraction_evaluation": {
+    "reviews": 20,
+    "dimensions_per_review": 16,
+    "total_field_checks": 320,
+    "true_positives": 26,
+    "false_positives": 12,
+    "false_negatives": 3,
+    "true_negatives": 279,
+    "agreement_percent": 95.31,
+    "precision_percent": 68.42,
+    "recall_percent": 89.66,
+    "f1_percent": 77.61,
+    "reference_type": "AI-assisted reference",
+    "independent_human_approval": false,
+    "full_prediction_comparison_recovered": false
+  },
+  "synthetic_benchmark": {
+    "reported_checks_passed": 97,
+    "total_selected_checks": 100,
+    "real_customer_accuracy_estimate": false
+  },
+  "early_chatbot_evaluation": {
+    "new_questions": 50,
+    "first_reference_accuracy_percent": 45,
+    "missing_information_checks_passed": 0,
+    "missing_information_checks_total": 10
+  },
+  "cloud_v8_development_tests": {
+    "retrieval": {
+      "passed": 8,
+      "total": 8
+    },
+    "question_routing": {
+      "passed": 7,
+      "total": 7
+    },
+    "numerical_facts": {
+      "passed": 9,
+      "total": 9
+    },
+    "privacy_screening": {
+      "passed": 6,
+      "total": 6
+    },
+    "live_development": {
+      "passed": 6,
+      "total": 6
+    },
+    "local_functionality": {
+      "passed": 6,
+      "total": 6
+    },
+    "dashboard_integration": {
+      "passed": 5,
+      "total": 5
+    },
+    "deployed_chatbot_test": "passed"
+  },
+  "limitations": [
+    "These are previously reported development results.",
+    "No new evaluation was performed for this package.",
+    "The extraction reference was AI-assisted.",
+    "The manual Golden Set comparison remains pending.",
+    "Synthetic tests do not establish real-world accuracy.",
+    "Chatbot tests are targeted development checks.",
+    "Some test groups overlap and should not be added together.",
+    "Actual 90-day retention has not been measured.",
+    "Original source permissions remain unverified."
+  ]
+}

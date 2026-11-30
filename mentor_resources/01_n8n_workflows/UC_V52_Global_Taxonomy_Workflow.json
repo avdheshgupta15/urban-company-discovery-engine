@@ -1,0 +1,441 @@
+{
+  "name": "UC V5.2 Global Theme Taxonomy - Exploratory",
+  "nodes": [
+    {
+      "id": "e0c2c2c3-31bb-4f78-9dab-97e8ba41bc9d",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "f35cd04b-6820-4f3c-86b9-9db91ca676e0",
+      "name": "Read Prepared Taxonomy",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/REPLACE_WITH_N8N_DATA_DIRECTORY/UC_V52_Taxonomy_Prepared.json",
+        "options": {}
+      }
+    },
+    {
+      "id": "f6e37786-834c-4495-8102-19b71b5f1728",
+      "name": "Check Taxonomy Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const d=JSON.parse((await this.helpers.getBinaryDataBuffer(0,'data')).toString('utf8'));\nconst s=d.summary;\nif(s?.scope!=='V52_TAXONOMY_PREPARED'||s.model!=='gpt-4.1'||s.candidate_themes!==529||s.screened_themes+s.held_themes!==529||s.automated_screening_only!==true||s.max_completion_tokens!==10000||typeof d.prompt!=='string'||!Array.isArray(d.batches)||d.batches.length!==s.batches||!Array.isArray(d.held_themes)||d.held_themes.length!==s.held_themes)throw Error('Unexpected taxonomy input');\nconst ids=new Set(), dims=new Set();const allowed='repeat_status previous_service previous_experience post_service_expectation need_trigger need_timing next_service alternative_provider repeat_reason repeat_barrier off_app_behavior household_type acquisition_channel unmet_need provider_preference advocacy'.split(' ');\nfor(const [i,b] of d.batches.entries()){\n if(b.batch_id!==i+1||!allowed.includes(b.dimension)||dims.has(b.dimension)||!Array.isArray(b.candidates)||!b.candidates.length)throw Error('Invalid taxonomy batch'); dims.add(b.dimension);\n for(const r of b.candidates){if(!Array.isArray(r)||r.length!==4||!/^ET_\\d{4}$/.test(r[0])||ids.has(r[0])||!['ORIGINAL_FIELD','SECONDARY_PARAPHRASE'].includes(r[1])||typeof r[2]!=='string'||!r[2].trim()||typeof r[3]!=='string'||!r[3].trim())throw Error('Invalid candidate');ids.add(r[0]);}\n}\nif(ids.size!==s.screened_themes)throw Error('Screened candidate mismatch');for(const h of d.held_themes){if(!/^ET_\\d{4}$/.test(h.theme_id)||ids.has(h.theme_id))throw Error('Held candidate mismatch');ids.add(h.theme_id);}if(ids.size!==529)throw Error('Candidate accounting mismatch');\nreturn [{json:{batches:d.batches,prompt:d.prompt,source_sha256:s.source_sha256,screened_themes:s.screened_themes,held_themes:s.held_themes}}];"
+      }
+    },
+    {
+      "id": "0ec85cfd-d8ef-4c60-a9bc-1a145f1afb83",
+      "name": "Read Taxonomy Checkpoints",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/REPLACE_WITH_N8N_DATA_DIRECTORY/UC_V52_Taxonomy_Cache_*.json",
+        "options": {}
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "088cbf59-d0a0-48c5-9003-6c0d671bf04d",
+      "name": "Prepare Taxonomy Batches",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const p=$('Check Taxonomy Input').first().json;const cache=new Map();\nfor(let i=0;i<$input.all().length;i++){const c=JSON.parse((await this.helpers.getBinaryDataBuffer(i,'data')).toString('utf8'));if(c.scope==='V52_TAXONOMY_SEED')continue;if(c.scope!=='V52_TAXONOMY_CHECKPOINT'||c.validator_version!=='5.2-taxonomy-1'||c.structural_pass!==true||!Number.isInteger(c.batch_id)||cache.has(c.batch_id))throw Error('Unexpected taxonomy checkpoint');cache.set(c.batch_id,c);}\nif([...cache.keys()].some(k=>k<1||k>p.batches.length))throw Error('Checkpoint plan changed');\nreturn p.batches.map(b=>{const c=cache.get(b.batch_id);if(c&&(JSON.stringify(c.inputs)!==JSON.stringify(b)||c.prompt!==p.prompt||c.source_sha256!==p.source_sha256))throw Error('Stale taxonomy checkpoint '+b.batch_id);\n const codes=b.candidates.map((_,i)=>'T'+String(i+1).padStart(3,'0'));const ids=b.candidates.map(r=>r[0]);\n const schema={type:'object',additionalProperties:false,required:['taxonomy','assignments'],properties:{taxonomy:{type:'array',items:{type:'object',additionalProperties:false,required:['code','label','description'],properties:{code:{type:'string',enum:codes},label:{type:'string'},description:{type:'string'}}}},assignments:{type:'object',additionalProperties:false,required:ids,properties:Object.fromEntries(ids.map(id=>[id,{type:'string',enum:[...codes,'UNRESOLVED']}]))}}};\n return {json:{...b,prompt:p.prompt,source_sha256:p.source_sha256,schema,codes,reuse:!!c,cached_response:c?.raw_api_response??null}};\n});"
+      }
+    },
+    {
+      "id": "a332ac5f-f00b-4273-b5ec-fa6159d73eae",
+      "name": "Loop Over Taxonomy Batches",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "batchSize": 1,
+        "options": {
+          "reset": false
+        }
+      }
+    },
+    {
+      "id": "45839024-86da-4394-9abe-4b12d9b9332a",
+      "name": "Reuse Valid Checkpoint?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1540,
+        180
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "9498f70c-dc29-42cb-bc32-777c1de3020d",
+              "leftValue": "={{ $json.reuse }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "4d5aada9-d4e0-43bc-b83f-7147ce57b933",
+      "name": "Restore Cached Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return [{json:$input.first().json.cached_response}];"
+      }
+    },
+    {
+      "id": "d6743ba0-f0f9-4c49-9278-aef0fc73c4a8",
+      "name": "OpenAI - Taxonomy Consolidation",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1760,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n  \"model\": \"gpt-4.1\",\n  \"temperature\": 0,\n  \"store\": false,\n  \"stream\": false,\n  \"max_completion_tokens\": 10000,\n  \"response_format\": {\n    \"type\": \"json_schema\",\n    \"json_schema\": {\n      \"name\": \"uc_global_theme_taxonomy\",\n      \"strict\": true,\n      \"schema\": $json.schema\n    }\n  },\n  \"messages\": [\n    {\"role\": \"system\", \"content\": $json.prompt},\n    {\"role\": \"user\", \"content\": JSON.stringify({dimension:$json.dimension,allowed_codes:$json.codes,candidate_columns:[\"theme_id\",\"evidence_class\",\"label\",\"description\"],candidates:$json.candidates})}\n  ]\n}) }}",
+        "options": {
+          "timeout": 180000
+        }
+      }
+    },
+    {
+      "id": "11099313-96c9-4c4d-b2a9-a008000a25ae",
+      "name": "Validate Taxonomy Batch",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        180
+      ],
+      "parameters": {
+        "jsCode": "const src=$('Loop Over Taxonomy Batches').item.json;const a=$input.first().json;\nif(!/^gpt-4\\.1(?:-\\d{4}-\\d{2}-\\d{2})?$/.test(a.model||'')||a.choices?.[0]?.finish_reason!=='stop'||a.choices[0].message?.refusal||typeof a.id!=='string'||!a.usage)throw Error('Incomplete taxonomy response for batch '+src.batch_id);\nconst out=JSON.parse(a.choices[0].message.content);if(!Array.isArray(out.taxonomy)||!out.assignments||typeof out.assignments!=='object'||Array.isArray(out.assignments))throw Error('Invalid taxonomy output');\nconst ids=new Set(src.candidates.map(r=>r[0]));const codes=new Set(src.codes);const defs=new Map();const invalidCodes=new Set();const ledger=[];\nfor(const t of out.taxonomy){if(!codes.has(t.code)||typeof t.label!=='string'||!t.label.trim()||typeof t.description!=='string'||!t.description.trim()){ledger.push({code:t.code,reason:'INVALID_TAXONOMY_DEFINITION'});if(codes.has(t.code))invalidCodes.add(t.code);continue;}if(defs.has(t.code)){invalidCodes.add(t.code);ledger.push({code:t.code,reason:'DUPLICATE_TAXONOMY_CODE'});continue;}defs.set(t.code,t);}\nconst assignments={};const used=new Set();for(const k of Object.keys(out.assignments)){if(!ids.has(k))ledger.push({theme_id:k,reason:'UNKNOWN_CANDIDATE_ID'});}\nfor(const id of ids){const c=out.assignments[id];let reason=null;if(c==='UNRESOLVED')reason='MODEL_UNRESOLVED';else if(typeof c!=='string'||!defs.has(c)||invalidCodes.has(c))reason='MISSING_OR_INVALID_TAXONOMY_CODE';if(reason){assignments[id]='UNRESOLVED';ledger.push({theme_id:id,reason});}else{assignments[id]=c;used.add(c);}}\nfor(const c of defs.keys())if(!used.has(c))ledger.push({code:c,reason:'UNUSED_TAXONOMY_CODE'});\nconst taxonomy=[...used].sort().map(c=>({...defs.get(c),global_theme_id:'GT_'+String(src.batch_id).padStart(2,'0')+'_'+c}));\nconst mapped=Object.values(assignments).filter(v=>v!=='UNRESOLVED').length;const inputs={batch_id:src.batch_id,dimension:src.dimension,candidates:src.candidates};\nreturn [{json:{scope:'V52_TAXONOMY_CHECKPOINT',validator_version:'5.2-taxonomy-1',source_sha256:src.source_sha256,batch_id:src.batch_id,dimension:src.dimension,prompt:src.prompt,inputs,reused:src.reuse,structural_pass:true,parsed_response:{taxonomy,assignments},mapped_candidates:mapped,unresolved_candidates:ids.size-mapped,accounted_candidates:ids.size,taxonomy_count:taxonomy.length,audit_ledger:ledger,api_response_id:a.id,usage:a.usage,raw_api_response:a,semantic_accuracy_verified:false,confirmed_90_day_retention:false,public_reuse_approved:false}}];"
+      }
+    },
+    {
+      "id": "46d89605-ab88-4868-951b-c1bc0baf24bc",
+      "name": "Already Saved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2200,
+        180
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "9498f70c-dc29-42cb-bc32-777c1de3020d",
+              "leftValue": "={{ $json.reused }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "106ef9d7-440e-432b-9e2c-5549bb7a33d3",
+      "name": "Encode Taxonomy Checkpoint",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2420,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const p=$input.first().json;const filename='UC_V52_Taxonomy_Cache_'+p.batch_id+'.json';const data=await this.helpers.prepareBinaryData(Buffer.from(JSON.stringify(p,null,2),'utf8'),filename,'application/json');return [{json:p,binary:{data}}];"
+      }
+    },
+    {
+      "id": "f8dfe670-d667-4af0-9070-cba820bbab1e",
+      "name": "Save Taxonomy Checkpoint",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        2640,
+        300
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "=/REPLACE_WITH_N8N_DATA_DIRECTORY/UC_V52_Taxonomy_Cache_{{$json.batch_id}}.json",
+        "dataPropertyName": "data",
+        "options": {}
+      }
+    },
+    {
+      "id": "08c81fec-4b63-4ee8-88b7-01a2d6050667",
+      "name": "Restore Saved Batch Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2860,
+        180
+      ],
+      "parameters": {
+        "jsCode": "const p=$('Validate Taxonomy Batch').item.json;return [{json:{batch_id:p.batch_id,dimension:p.dimension,reused:p.reused,mapped_candidates:p.mapped_candidates,unresolved_candidates:p.unresolved_candidates,accounted_candidates:p.accounted_candidates,taxonomy_count:p.taxonomy_count,audit_entries:p.audit_ledger.length,api_response_id:p.api_response_id,prompt_tokens:p.usage.prompt_tokens,completion_tokens:p.usage.completion_tokens,tokens:p.reused?0:p.usage.total_tokens}}];"
+      }
+    },
+    {
+      "id": "4989b907-7d34-4b83-91c5-df8c5c2b3f58",
+      "name": "Taxonomy Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        -200
+      ],
+      "parameters": {
+        "jsCode": "const p=$('Check Taxonomy Input').first().json;const r=$input.all().map(x=>x.json);const sum=k=>r.reduce((a,b)=>a+b[k],0);\nif(r.length!==p.batches.length||sum('accounted_candidates')!==p.screened_themes||sum('mapped_candidates')+sum('unresolved_candidates')!==p.screened_themes||new Set(r.map(x=>x.batch_id)).size!==r.length||new Set(r.map(x=>x.api_response_id)).size!==r.length||p.screened_themes+p.held_themes!==529)throw Error('Incomplete taxonomy accounting');\nreturn [{json:{scope:'V52_TAXONOMY_COMPLETE',batches:r.length,candidate_themes:529,screened_candidates:p.screened_themes,held_candidates:p.held_themes,mapped_candidates:sum('mapped_candidates'),unresolved_candidates:sum('unresolved_candidates'),global_taxonomy_entries:sum('taxonomy_count'),audit_entries:sum('audit_entries'),reused_checkpoints:r.filter(x=>x.reused).length,api_calls_this_execution:r.filter(x=>!x.reused).length,tokens_this_execution:sum('tokens'),prompt_tokens_all_batches:sum('prompt_tokens'),completion_tokens_all_batches:sum('completion_tokens'),estimated_cost_usd_at_2_8_per_million:(sum('prompt_tokens')*2+sum('completion_tokens')*8)/1e6,original_unresolved_group_reassignment_completed:false,semantic_accuracy_verified:false,confirmed_90_day_retention:false,public_reuse_approved:false,batches_detail:r.sort((a,b)=>a.batch_id-b.batch_id)}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Read Prepared Taxonomy",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Prepared Taxonomy": {
+      "main": [
+        [
+          {
+            "node": "Check Taxonomy Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Taxonomy Input": {
+      "main": [
+        [
+          {
+            "node": "Read Taxonomy Checkpoints",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Taxonomy Checkpoints": {
+      "main": [
+        [
+          {
+            "node": "Prepare Taxonomy Batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Taxonomy Batches": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Taxonomy Batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restore Cached Response": {
+      "main": [
+        [
+          {
+            "node": "Validate Taxonomy Batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI - Taxonomy Consolidation": {
+      "main": [
+        [
+          {
+            "node": "Validate Taxonomy Batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Taxonomy Batch": {
+      "main": [
+        [
+          {
+            "node": "Already Saved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Encode Taxonomy Checkpoint": {
+      "main": [
+        [
+          {
+            "node": "Save Taxonomy Checkpoint",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Taxonomy Checkpoint": {
+      "main": [
+        [
+          {
+            "node": "Restore Saved Batch Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restore Saved Batch Summary": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Taxonomy Batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Taxonomy Batches": {
+      "main": [
+        [
+          {
+            "node": "Taxonomy Summary",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reuse Valid Checkpoint?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reuse Valid Checkpoint?": {
+      "main": [
+        [
+          {
+            "node": "Restore Cached Response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "OpenAI - Taxonomy Consolidation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Already Saved?": {
+      "main": [
+        [
+          {
+            "node": "Restore Saved Batch Summary",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Encode Taxonomy Checkpoint",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

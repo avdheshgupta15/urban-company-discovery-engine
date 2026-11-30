@@ -1,0 +1,29 @@
+{
+  "total_dimensions": 16,
+  "dimensions": {
+    "repeat_status": "Explicit evidence of repeat behaviour or intention.",
+    "previous_service": "Service previously used by the customer.",
+    "previous_experience": "Customer's reported previous service experience.",
+    "post_service_expectation": "What the customer expects after service completion.",
+    "need_trigger": "Event or situation creating a service need.",
+    "need_timing": "When or how frequently a service is needed.",
+    "next_service": "Next service explicitly used or considered.",
+    "alternative_provider": "Other service providers mentioned.",
+    "repeat_reason": "Reported reason for booking again.",
+    "repeat_barrier": "Reported obstacle to booking again.",
+    "off_app_behavior": "Evidence of service-related activity outside the platform.",
+    "household_type": "Explicitly reported household or residence type.",
+    "acquisition_channel": "How the customer discovered the platform.",
+    "unmet_need": "Customer need that remains unfulfilled.",
+    "provider_preference": "Preference for a particular provider or provider type.",
+    "advocacy": "Reported recommendation or discouragement."
+  },
+  "guidelines": [
+    "Do not assume missing information.",
+    "Use unknown when evidence is insufficient.",
+    "Preserve the distinction between behaviour and intention.",
+    "Positive feedback does not establish repeat intention.",
+    "Provider preference does not establish actual provider use.",
+    "Reported repeat behaviour does not establish 90-day retention."
+  ]
+}

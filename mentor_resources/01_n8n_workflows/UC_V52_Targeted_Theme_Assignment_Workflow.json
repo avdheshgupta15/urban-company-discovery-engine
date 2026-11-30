@@ -1,0 +1,441 @@
+{
+  "name": "UC V5.2 Targeted Theme Assignment - Exploratory",
+  "nodes": [
+    {
+      "id": "87f48094-76a9-41cf-916b-ff3c580943be",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "55d3ec62-2c47-4f7c-803c-232e5b1844a0",
+      "name": "Read Prepared Targeted Assignment",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/REPLACE_WITH_N8N_DATA_DIRECTORY/UC_V52_Targeted_Theme_Assignment_Prepared.json",
+        "options": {}
+      }
+    },
+    {
+      "id": "6d0f8c73-b03c-4961-a44d-d07041f7dc26",
+      "name": "Check Targeted Assignment Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const d=JSON.parse((await this.helpers.getBinaryDataBuffer(0,'data')).toString('utf8'));const s=d.summary;\nif(s?.scope!=='V52_TARGETED_THEME_ASSIGNMENT_PREPARED'||s.model!=='gpt-4.1'||s.submitted_groups!==2084||s.preserved_groups!==4723||s.held_groups!==13||s.locally_unresolved_groups!==0||d.batches.length!==65||typeof d.prompt!=='string')throw Error('Unexpected targeted input');\nconst seen=new Set();const preserved=new Set(Object.keys(d.preserved_assignments));const held=new Set(d.held_group_ids);const queued=new Set(Object.keys(d.target_reasons));\nif(preserved.size!==4723||held.size!==13||queued.size!==2084||[...held].some(x=>preserved.has(x)||queued.has(x)))throw Error('Inventory mismatch');\nfor(const [i,b] of d.batches.entries()) {if(b.batch_id!==i+1||!['ORIGINAL_FIELD','SECONDARY_PARAPHRASE'].includes(b.evidence_class)||!Array.isArray(b.groups)||b.groups.length<1||b.groups.length>40||!Array.isArray(b.taxonomy)||!b.taxonomy.length)throw Error('Invalid batch');const codes=new Set();for(const t of b.taxonomy){if(!Array.isArray(t)||t.length!==3||codes.has(t[0])||d.taxonomy[t[0]]?.dimension!==b.dimension||d.screening_held_taxonomy_ids.includes(t[0])||typeof t[1]!=='string'||typeof t[2]!=='string')throw Error('Invalid taxonomy');codes.add(t[0]);}for(const g of b.groups){if(!Array.isArray(g)||g.length!==2||!/^VG_\\d+$/.test(g[0])||seen.has(g[0])||preserved.has(g[0])||!queued.has(g[0])||typeof g[1]!=='string'||!g[1].trim())throw Error('Invalid group');seen.add(g[0]);}}\nif(seen.size!==2084)throw Error('Incomplete queue');return [{json:{batches:d.batches,prompt:d.prompt,source_hashes:d.source_hashes}}];"
+      }
+    },
+    {
+      "id": "442170f4-d86f-4b71-b85a-ffa8131b5e00",
+      "name": "Read Targeted Assignment Checkpoints",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        880,
+        0
+      ],
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/REPLACE_WITH_N8N_DATA_DIRECTORY/UC_V52_Targeted_Assignment_Cache_*.json",
+        "options": {}
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "c27dfe6e-0929-4a40-a11a-d89a2005c3d9",
+      "name": "Prepare Targeted Assignment Batches",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        0
+      ],
+      "parameters": {
+        "jsCode": "const p=$('Check Targeted Assignment Input').first().json;const cache=new Map();for(let i=0;i<$input.all().length;i++){const c=JSON.parse((await this.helpers.getBinaryDataBuffer(i,'data')).toString('utf8'));if(c.scope==='V52_TARGETED_ASSIGNMENT_SEED')continue;if(c.scope!=='V52_TARGETED_ASSIGNMENT_CHECKPOINT'||c.validator_version!=='5.2-targeted-assignment-1'||c.structural_pass!==true||cache.has(c.batch_id)||!Number.isInteger(c.batch_id)||c.batch_id<1||c.batch_id>p.batches.length)throw Error('Invalid checkpoint');cache.set(c.batch_id,c);}\nreturn p.batches.map(b=>{const c=cache.get(b.batch_id);if(c&&(JSON.stringify(c.inputs)!==JSON.stringify(b)||c.prompt!==p.prompt||JSON.stringify(c.source_hashes)!==JSON.stringify(p.source_hashes)))throw Error('Stale checkpoint '+b.batch_id);const ids=b.groups.map(g=>g[0]);const schema={type:'object',additionalProperties:false,required:['assignments'],properties:{assignments:{type:'object',additionalProperties:false,required:ids,properties:Object.fromEntries(ids.map(id=>[id,{type:'string'}]))}}};return {json:{...b,prompt:p.prompt,source_hashes:p.source_hashes,schema,reuse:!!c,cached_response:c?.raw_api_response??null}};});"
+      }
+    },
+    {
+      "id": "4cf4c506-7d8e-4e42-bb6b-9f3b161ad396",
+      "name": "Loop Over Targeted Assignment Batches",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1320,
+        0
+      ],
+      "parameters": {
+        "batchSize": 1,
+        "options": {
+          "reset": false
+        }
+      }
+    },
+    {
+      "id": "1da8116b-bea2-48b7-9567-d38ddd925743",
+      "name": "Reuse Valid Checkpoint?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1540,
+        180
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "9498f70c-dc29-42cb-bc32-777c1de3020d",
+              "leftValue": "={{ $json.reuse }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "2bd39950-16eb-4c9d-a55c-9dbc60e469df",
+      "name": "Restore Cached Response",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        0
+      ],
+      "parameters": {
+        "jsCode": "return [{json:$input.first().json.cached_response}];"
+      }
+    },
+    {
+      "id": "24fa117a-04ad-48d5-85d3-8e95dae47772",
+      "name": "OpenAI - Targeted Assignment Consolidation",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1760,
+        300
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.openai.com/v1/chat/completions",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "openAiApi",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({\n \"model\":\"gpt-4.1\",\n \"temperature\":0,\n \"store\":false,\n \"stream\":false,\n \"max_completion_tokens\":2200,\n \"response_format\": {\n   \"type\":\"json_schema\",\n   \"json_schema\": {\n     \"name\":\"uc_targeted_theme_assignment\",\n     \"strict\":true,\n     \"schema\":$json.schema\n   }\n },\n \"messages\":[\n   {\"role\":\"system\",\"content\":$json.prompt},\n   {\"role\":\"user\",\"content\":JSON.stringify({dimension:$json.dimension,evidence_class:$json.evidence_class,taxonomy_columns:[\"global_theme_id\",\"label\",\"description\"],taxonomy:$json.taxonomy,group_columns:[\"group_id\",\"value\"],groups:$json.groups})}\n ]\n}) }}",
+        "options": {
+          "timeout": 180000
+        }
+      }
+    },
+    {
+      "id": "b51fd578-85f6-40c9-8d14-63cbdeccf526",
+      "name": "Validate Targeted Assignment Batch",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1980,
+        180
+      ],
+      "parameters": {
+        "jsCode": "const src=$('Loop Over Targeted Assignment Batches').item.json;const a=$input.first().json;\nif(!/^gpt-4\\.1(?:-\\d{4}-\\d{2}-\\d{2})?$/.test(a.model||'')||a.choices?.[0]?.finish_reason!=='stop'||a.choices[0].message?.refusal||typeof a.id!=='string'||!a.usage)throw Error('Incomplete response batch '+src.batch_id);\nconst out=JSON.parse(a.choices[0].message.content);if(!out.assignments||typeof out.assignments!=='object'||Array.isArray(out.assignments))throw Error('Invalid assignments');const ids=new Set(src.groups.map(g=>g[0]));const codes=new Set(src.taxonomy.map(t=>t[0]));const assignments={};const ledger=[];\nfor(const id of Object.keys(out.assignments))if(!ids.has(id))ledger.push({group_id:id,reason:'UNKNOWN_GROUP_ID'});\nfor(const id of ids){const val=out.assignments[id];if(codes.has(val))assignments[id]=val;else {assignments[id]='UNRESOLVED';ledger.push({group_id:id,reason:val==='UNRESOLVED'?'MODEL_UNRESOLVED':'MISSING_OR_INVALID_CODE'});}}\nconst mapped=Object.values(assignments).filter(v=>v!=='UNRESOLVED').length;const inputs={batch_id:src.batch_id,dimension:src.dimension,evidence_class:src.evidence_class,taxonomy:src.taxonomy,groups:src.groups};return [{json:{scope:'V52_TARGETED_ASSIGNMENT_CHECKPOINT',validator_version:'5.2-targeted-assignment-1',batch_id:src.batch_id,dimension:src.dimension,evidence_class:src.evidence_class,inputs,prompt:src.prompt,source_hashes:src.source_hashes,reused:src.reuse,structural_pass:true,parsed_response:{assignments},assigned_groups:mapped,unresolved_groups:ids.size-mapped,accounted_groups:ids.size,audit_ledger:ledger,api_response_id:a.id,usage:a.usage,raw_api_response:a,semantic_accuracy_verified:false,public_reuse_approved:false,confirmed_90_day_retention:false}}];"
+      }
+    },
+    {
+      "id": "63400f40-25d6-4f81-9ab2-97535de95582",
+      "name": "Already Saved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2200,
+        180
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "9498f70c-dc29-42cb-bc32-777c1de3020d",
+              "leftValue": "={{ $json.reused }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "2c4a2181-499b-4950-b7e4-68599b7d238e",
+      "name": "Encode Targeted Assignment Checkpoint",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2420,
+        300
+      ],
+      "parameters": {
+        "jsCode": "const p=$input.first().json;const filename='UC_V52_Targeted_Assignment_Cache_'+p.batch_id+'.json';const data=await this.helpers.prepareBinaryData(Buffer.from(JSON.stringify(p,null,2),'utf8'),filename,'application/json');return [{json:p,binary:{data}}];"
+      }
+    },
+    {
+      "id": "f09dfda9-5ec7-4245-a3f4-13d46225f4cb",
+      "name": "Save Targeted Assignment Checkpoint",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        2640,
+        300
+      ],
+      "parameters": {
+        "operation": "write",
+        "fileName": "=/REPLACE_WITH_N8N_DATA_DIRECTORY/UC_V52_Targeted_Assignment_Cache_{{$json.batch_id}}.json",
+        "dataPropertyName": "data",
+        "options": {}
+      }
+    },
+    {
+      "id": "5a3b60b4-bc7c-4627-85fc-e7e16b664593",
+      "name": "Restore Saved Batch Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2860,
+        180
+      ],
+      "parameters": {
+        "jsCode": "const p=$('Validate Targeted Assignment Batch').item.json;return [{json:{batch_id:p.batch_id,dimension:p.dimension,evidence_class:p.evidence_class,reused:p.reused,assigned_groups:p.assigned_groups,unresolved_groups:p.unresolved_groups,accounted_groups:p.accounted_groups,audit_entries:p.audit_ledger.length,api_response_id:p.api_response_id,prompt_tokens:p.usage.prompt_tokens,completion_tokens:p.usage.completion_tokens,tokens:p.reused?0:p.usage.total_tokens}}];"
+      }
+    },
+    {
+      "id": "273d8189-de92-4de4-bb17-b795717bd8d6",
+      "name": "Targeted Assignment Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1540,
+        -200
+      ],
+      "parameters": {
+        "jsCode": "const r=$input.all().map(x=>x.json);const sum=k=>r.reduce((a,b)=>a+b[k],0);if(r.length!==65||sum('accounted_groups')!==2084||sum('assigned_groups')+sum('unresolved_groups')!==2084||new Set(r.map(x=>x.batch_id)).size!==65||new Set(r.map(x=>x.api_response_id)).size!==65)throw Error('Incomplete assignment accounting');return [{json:{scope:'V52_TARGETED_ASSIGNMENT_COMPLETE',batches:r.length,targeted_groups:2084,preserved_groups:4723,assigned_targeted_groups:sum('assigned_groups'),unresolved_targeted_groups:sum('unresolved_groups'),total_assigned_groups:4723+sum('assigned_groups'),held_groups:13,total_groups_accounted_for:6820,audit_entries:sum('audit_entries'),reused_checkpoints:r.filter(x=>x.reused).length,api_calls_this_execution:r.filter(x=>!x.reused).length,tokens_this_execution:sum('tokens'),prompt_tokens_all_batches:sum('prompt_tokens'),completion_tokens_all_batches:sum('completion_tokens'),estimated_cost_usd_at_2_8_per_million:(sum('prompt_tokens')*2+sum('completion_tokens')*8)/1e6,semantic_accuracy_verified:false,public_reuse_approved:false,confirmed_90_day_retention:false,batches_detail:r.sort((a,b)=>a.batch_id-b.batch_id)}}];"
+      }
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Read Prepared Targeted Assignment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Prepared Targeted Assignment": {
+      "main": [
+        [
+          {
+            "node": "Check Targeted Assignment Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Targeted Assignment Input": {
+      "main": [
+        [
+          {
+            "node": "Read Targeted Assignment Checkpoints",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read Targeted Assignment Checkpoints": {
+      "main": [
+        [
+          {
+            "node": "Prepare Targeted Assignment Batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Prepare Targeted Assignment Batches": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Targeted Assignment Batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restore Cached Response": {
+      "main": [
+        [
+          {
+            "node": "Validate Targeted Assignment Batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI - Targeted Assignment Consolidation": {
+      "main": [
+        [
+          {
+            "node": "Validate Targeted Assignment Batch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Targeted Assignment Batch": {
+      "main": [
+        [
+          {
+            "node": "Already Saved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Encode Targeted Assignment Checkpoint": {
+      "main": [
+        [
+          {
+            "node": "Save Targeted Assignment Checkpoint",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Targeted Assignment Checkpoint": {
+      "main": [
+        [
+          {
+            "node": "Restore Saved Batch Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restore Saved Batch Summary": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Targeted Assignment Batches",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Targeted Assignment Batches": {
+      "main": [
+        [
+          {
+            "node": "Targeted Assignment Summary",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Reuse Valid Checkpoint?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reuse Valid Checkpoint?": {
+      "main": [
+        [
+          {
+            "node": "Restore Cached Response",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "OpenAI - Targeted Assignment Consolidation",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Already Saved?": {
+      "main": [
+        [
+          {
+            "node": "Restore Saved Batch Summary",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Encode Targeted Assignment Checkpoint",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

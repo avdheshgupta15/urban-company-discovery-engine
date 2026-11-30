@@ -1,0 +1,152 @@
+{
+  "name": "UC V5.2 Master – Manual Incremental Discovery",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Urban Company Discovery Engine – private upload",
+        "formDescription": "Upload CSV/JSON (1–100 original reviews). Preview first; Process sends screened new reviews to GPT-4.1. Keep this form local.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Reviews",
+              "fieldType": "file",
+              "multipleFiles": false,
+              "acceptFileTypes": ".csv,.json",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Mode",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Preview"
+                  },
+                  {
+                    "option": "Process"
+                  }
+                ]
+              },
+              "requiredField": true
+            }
+          ]
+        },
+        "options": {
+          "path": "uc-master-private",
+          "respondWithOptions": {
+            "values": {
+              "formSubmittedText": "Submission received. Check the n8n execution summary."
+            }
+          }
+        }
+      },
+      "id": "f9bfcb09-8d0c-4a5c-b886-7fd2acae905a",
+      "name": "Manual Review Upload",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "20c2d38c-0b15-40dc-ab92-0db82db1d5b4"
+    },
+    {
+      "parameters": {
+        "jsCode": "const i=$input.first(); const keys=Object.keys(i.binary||{}); if(keys.length!==1) throw Error('Upload exactly one file'); const b=i.binary[keys[0]]; const filename=b.fileName||''; if(!/\\.(csv|json)$/i.test(filename)) throw Error('CSV or JSON required'); const mode=i.json.Mode; if(!['Preview','Process'].includes(mode)) throw Error('Choose Preview or Process'); const data=await this.helpers.getBinaryDataBuffer(0,keys[0]); if(data.length>5000000) throw Error('Maximum 5 MB'); return [{json:{filename,mode,data:data.toString('base64')}}];"
+      },
+      "id": "24f3bc3e-e49b-4638-a0f6-156f95c0741b",
+      "name": "Validate Upload Envelope",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        250,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ 'http://127.0.0.1:8765/' + ($json.mode === 'Process' ? 'run' : 'preview') }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-UC-Local",
+              "value": "master-v1"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({filename:$json.filename,data:$json.data}) }}",
+        "options": {
+          "timeout": 1800000
+        }
+      },
+      "id": "63cbbe51-e551-4b92-b798-6ac28cddf31c",
+      "name": "Run Local Discovery Engine",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        500,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const d=$input.first().json; if(!['UC_MASTER_PREVIEW','UC_MASTER_COMPLETE'].includes(d.scope)) throw Error('Unexpected engine response'); if(d.public_reuse_approved!==false) throw Error('Unexpected publication flag'); return [{json:d}];"
+      },
+      "id": "71bbb69d-5ada-4512-b119-bd3c5518b400",
+      "name": "Master Execution Summary",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        750,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Review Upload": {
+      "main": [
+        [
+          {
+            "node": "Validate Upload Envelope",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Upload Envelope": {
+      "main": [
+        [
+          {
+            "node": "Run Local Discovery Engine",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run Local Discovery Engine": {
+      "main": [
+        [
+          {
+            "node": "Master Execution Summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none",
+    "saveDataErrorExecution": "none",
+    "saveManualExecutions": false,
+    "saveExecutionProgress": false
+  }
+}
