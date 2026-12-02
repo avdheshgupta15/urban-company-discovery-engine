@@ -8,8 +8,25 @@ import os
 from research_pages.discovery_questions import (
     PROJECT_QUESTIONS,
     PAGE_PROMPTS,
-    FOLLOW_UPS
+    FOLLOW_UPS,
+    friendly_question
 )
+
+
+from research_pages.guided_navigation import PAGES
+
+PAGES = {
+    **PAGES,
+    "Overview": ("Overview", ""),
+    "Behavioral Insights": ("Research Questions", ""),
+    "Emerging Themes": ("Customer Patterns", ""),
+    "Customer Segmentation": ("Customer Journey", ""),
+    "Opportunity Prioritization": ("Growth Opportunities", ""),
+    "Evidence Explorer": ("Supporting Evidence", ""),
+    "AI Evaluation": ("Research Reliability", ""),
+    "Research Gaps & Biases": ("Research Gaps & Next Steps", "")
+}
+
 
 
 def submit_question(question):
@@ -70,11 +87,8 @@ def submit_question(question):
         elif service is None:
 
             answer = (
-                "Discovery AI is available in the private "
-                "research environment. Research chat is "
-                "disabled in this demonstration configuration. "
-                "Explore the dashboard for aggregate findings "
-                "and evaluation results."
+                "Chat is turned off in this demonstration. "
+                "You can still explore the customer findings and AI tests on the dashboard."
             )
 
         else:
@@ -87,10 +101,9 @@ def submit_question(question):
     except Exception:
 
         answer = (
-            "Discovery AI could not complete this request. "
-            "Please check the local backend, "
-            "API configuration or remaining budget. "
-            "An API request may already have occurred."
+            "I could not finish answering this question. "
+            "You can still explore the dashboard. The project owner can check "
+            "the AI service and remaining budget. An AI request may already have used budget."
         )
 
     st.session_state.discovery_messages.append({
@@ -289,17 +302,34 @@ def render_discovery_chatbot(active_page):
 
     }
 
+
+.st-key-discovery_chat_panel
+[data-testid="stVerticalBlock"] {
+    gap: 0.5rem !important;
+}
+.st-key-discovery_chat_panel
+[data-testid="stCaptionContainer"] {
+    font-size: 11px !important;
+}
+.st-key-discovery_chat_panel
+[data-testid="stForm"] {
+    padding: 8px !important;
+}
+.st-key-discovery_chat_panel
+[data-testid="stButton"] button {
+    min-height: 32px !important;
+}
 </style>
     """, unsafe_allow_html=True)
 
     with st.container(key="discovery_floating_chat"):
 
         with st.popover(
-            "Discovery AI",
+            "Ask Discovery AI",
             icon=":material/smart_toy:"
         ):
 
-            st.caption('Please do not enter personal information, credentials or private customer records. Research questions may be processed by OpenAI.')
+
             with st.container(key="discovery_chat_panel"):
 
                 from html import escape
@@ -317,7 +347,7 @@ def render_discovery_chatbot(active_page):
                             Discovery AI
                         </div>
                         <div class="discovery-chat-subtitle">
-                            Consumer Growth Intelligence
+                            Research assistant
                         </div>
                     </div>
                     <div style="
@@ -332,28 +362,29 @@ def render_discovery_chatbot(active_page):
                         margin-top:3px;
                         overflow-wrap:anywhere;
                     ">
-                        {escape(active_page)}
+                        {escape(PAGES.get(active_page, (active_page, ""))[0])}
                     </div>
                 </div>
                 """, unsafe_allow_html=True)
 
                 with st.container(
-                    height=300,
+                    height=340,
                     border=False
                 ):
-                    st.markdown("**Quick Questions**")
+
+                    st.caption("Research-based answers · Shared AI budget")
 
                     with st.expander(
-                        "Questions for this page",
+                        "Suggested questions",
                         expanded=False
                     ):
 
                         for i, question in enumerate(
-                            PAGE_PROMPTS.get(active_page, [])
+                            PAGE_PROMPTS.get(active_page, [])[:3]
                         ):
 
                             st.button(
-                                question,
+                                friendly_question(question),
                                 key=f"discovery_page_q_{i}",
                                 use_container_width=True,
                                 on_click=submit_question,
@@ -361,7 +392,7 @@ def render_discovery_chatbot(active_page):
                             )
 
                     with st.expander(
-                        "All Research Questions (13)",
+                        f"Explore all {len(PROJECT_QUESTIONS)} original project questions",
                         expanded=False
                     ):
 
@@ -370,7 +401,7 @@ def render_discovery_chatbot(active_page):
                         ):
 
                             st.button(
-                                question,
+                                friendly_question(question),
                                 key=f"discovery_project_q_{i}",
                                 use_container_width=True,
                                 on_click=submit_question,
@@ -385,12 +416,10 @@ def render_discovery_chatbot(active_page):
                         if not st.session_state.discovery_messages:
 
                             st.markdown(
-                                "Explore your research with Discovery AI."
+                                "**What would you like to discover?**"
                             )
 
-                            st.caption(
-                                "Select a quick question or ask your own."
-                            )
+
 
                         for message in (
                             st.session_state.discovery_messages
@@ -405,7 +434,7 @@ def render_discovery_chatbot(active_page):
                     if st.session_state.discovery_messages:
 
                         with st.expander(
-                            "Suggested follow-up questions",
+                            "Keep exploring — follow-up questions",
                             expanded=False
                         ):
 
@@ -414,7 +443,7 @@ def render_discovery_chatbot(active_page):
                             ):
 
                                 st.button(
-                                    question,
+                                    friendly_question(question),
                                     key=f"discovery_followup_q_{i}",
                                     use_container_width=True,
                                     on_click=submit_question,
@@ -425,50 +454,45 @@ def render_discovery_chatbot(active_page):
                     "discovery_question_form",
                     clear_on_submit=True
                 ):
+                    input_col, send_col = st.columns([6, 1])
 
-                    question = st.text_input(
+                    with input_col:
+                        question = st.text_input(
+                            "Ask Discovery AI",
+                            placeholder="Ask about customer research...",
+                            label_visibility="collapsed",
+                            max_chars=1000
+                        )
 
-                        "Ask Discovery AI",
-
-                        placeholder="Ask about your research...",
-
-                        label_visibility="collapsed",
-
-                        max_chars=1000
-                    )
-
-                    submitted = st.form_submit_button(
-
-                        "Send",
-
-                        icon=":material/send:",
-
-                        type="primary",
-
-                        use_container_width=True
-                    )
+                    with send_col:
+                        submitted = st.form_submit_button(
+                            ":material/send:",
+                            type="primary",
+                            help="Send question",
+                            use_container_width=True
+                        )
 
                     if submitted and question.strip():
-
                         submit_question(question)
-
                         st.rerun()
 
-                if st.button(
+                notice_col, reset_col = st.columns([6, 1])
 
-                    "Clear conversation",
+                with notice_col:
+                    st.caption(
+                        "Do not share personal data. "
+                        "Questions may be processed by OpenAI."
+                    )
+                    st.caption(
+                        "Exploratory research · R90 unverified"
+                    )
 
-                    icon=":material/delete:",
-
-                    key="discovery_clear",
-
-                    use_container_width=True
-                ):
-
-                    st.session_state.discovery_messages = []
-
-                    st.rerun()
-
-                st.caption(
-                    "Exploratory research · Unofficial academic project"
-                )
+                with reset_col:
+                    if st.button(
+                        ":material/refresh:",
+                        help="Reset conversation",
+                        key="discovery_clear",
+                        use_container_width=True
+                    ):
+                        st.session_state.discovery_messages = []
+                        st.rerun()

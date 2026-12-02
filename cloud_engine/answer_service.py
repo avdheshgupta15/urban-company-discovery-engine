@@ -252,8 +252,8 @@ class CloudAnswerService:
             if fact.get("denominator") is not None:
 
                 lines.append(
-                    f"Numerator: {fact['numerator']:,}; "
-                    f"denominator: {fact['denominator']:,}."
+                    f"How it was calculated: {fact['numerator']:,} "
+                    f"out of {fact['denominator']:,}."
                 )
 
             for limit in fact.get(
@@ -293,7 +293,7 @@ class CloudAnswerService:
         ):
 
             return self.format_answer(
-                "**Answer mode: Local research fallback**\n\n"
+                "**Answer from existing research (live AI unavailable)**\n\n"
                 "Actual customer retention and switching "
                 "rates cannot be established from this "
                 "secondary research."
@@ -316,7 +316,7 @@ class CloudAnswerService:
             ]
 
             lines = [
-                "**Answer mode: Local research fallback**",
+                "**Answer from existing research (live AI unavailable)**",
                 "Live AI synthesis is unavailable. "
                 "The following are four leading "
                 "research-backed opportunity hypotheses, "
@@ -350,6 +350,55 @@ class CloudAnswerService:
                 refs
             )
 
+        # Deterministic offline routing for assignment questions.
+        from research_pages.discovery_questions import PROJECT_QUESTIONS
+
+        project_refs = [
+            ["RQ01"],
+            ["RQ02", "RQ03"],
+            ["RQ04", "RQ07"],
+            ["RQ05", "RQ06"],
+            ["RQ07"],
+            ["RQ08"],
+            ["RQ09", "RQ10"],
+            ["RQ11"]
+        ]
+
+        def normalize(value):
+            return " ".join(value.casefold().split()).rstrip("?.!")
+
+        routes = {
+            normalize(text): refs
+            for text, refs in zip(PROJECT_QUESTIONS, project_refs)
+        }
+
+        refs = routes.get(normalize(question))
+
+        if refs is not None:
+            if not all(r in self.kb.documents for r in refs):
+                return self.format_answer(
+                    "Required research evidence is unavailable."
+                )
+
+            lines = [
+                "**Answer from existing research (live AI unavailable)**",
+                "The following findings address the selected project question."
+            ]
+
+            for did in refs:
+                lines.append(
+                    self.document_summary(self.kb.documents[did])
+                )
+
+            lines.append(
+                "These findings are exploratory. Actual repeat "
+                "booking behaviour and causal impact remain unverified."
+            )
+
+            return self.format_answer(
+                "\n\n".join(lines), refs
+            )
+
         matches = self.kb.search(
             question, top_k=3
         )
@@ -357,14 +406,14 @@ class CloudAnswerService:
         if not matches:
 
             return self.format_answer(
-                "**Answer mode: Local research fallback**\n\n"
+                "**Answer from existing research (live AI unavailable)**\n\n"
                 "No sufficiently relevant research "
                 "document was retrieved. Please ask "
                 "a more specific question."
             )
 
         lines = [
-            "**Answer mode: Local research fallback**",
+            "**Answer from existing research (live AI unavailable)**",
             "Live AI synthesis is unavailable. "
             "These are related research documents, "
             "not a fully interpreted answer."
@@ -543,6 +592,13 @@ actual switching or booking sequences.
 
 Address every material part of the question.
 Prefer concise, direct answers.
+Write for a first-time visitor with no technical background.
+Start with the main answer in plain language, then explain
+what the research suggests, why it matters, and what we
+still need to learn when relevant. Explain necessary jargon
+in everyday words. Keep all evidence limitations and
+qualifications; never simplify by making claims stronger.
+Label proposed actions as ideas to test, not proven results.
 For broad opportunity questions, prioritize the
 leading supported opportunities rather than expanding
 every retrieved document into a detailed experiment.
@@ -693,7 +749,7 @@ If evidence is insufficient, explain the limitation.
             if mode == "NUMERICAL":
 
                 return self.format_answer(
-                    "**Answer mode: Local verified analysis**\n\n"
+                    "**Answer from checked research figures**\n\n"
                     + self.format_facts(routed["facts"])
                 )
 
@@ -746,7 +802,7 @@ If evidence is insufficient, explain the limitation.
                 )
 
             return self.format_answer(
-                "**Answer mode: OpenAI research synthesis**\n\n"
+                "**AI explanation of existing research**\n\n"
                 + answer,
                 refs
             )

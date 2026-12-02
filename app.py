@@ -5,6 +5,7 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 from research_pages.chart_components import render_progress_chart
+from research_pages.guided_navigation import PAGES, page_position, adjacent_pages, render_journey_header, render_journey_footer
 
 # ==================================================
 # PAGE CONFIGURATION
@@ -16,6 +17,26 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
+
+
+# Initialize cloud configuration from Streamlit Secrets.
+import os
+
+try:
+    for _secret_key in (
+        "UC_DISCOVERY_AI_MODE",
+        "UC_CLOUD_BUDGET_POOL",
+        "OPENAI_API_KEY",
+        "UPSTASH_REDIS_REST_URL",
+        "UPSTASH_REDIS_REST_TOKEN",
+    ):
+        if _secret_key in st.secrets:
+            _secret_value = st.secrets[_secret_key]
+            if isinstance(_secret_value, str) and _secret_value.strip():
+                os.environ[_secret_key] = _secret_value
+except FileNotFoundError:
+    # Local development without a secrets file.
+    pass
 
 TEAL = "#087E79"
 SLATE = "#15323B"
@@ -68,20 +89,20 @@ st.markdown("""
 
 [data-testid="stSidebar"] hr {
     border-color: #36535D;
-    margin-top: 18px;
-    margin-bottom: 18px;
+    margin-top: 8px;
+    margin-bottom: 8px;
 }
 
 .brand-company {
     color: #FFFFFF;
-    font-size: 26px;
+    font-size: 23px;
     font-weight: 750;
     line-height: 1.2;
 }
 
 .brand-product {
     color: #FFFFFF;
-    font-size: 18px;
+    font-size: 16px;
     font-weight: 600;
     margin-top: 6px;
 }
@@ -104,13 +125,14 @@ st.markdown("""
 
 [data-testid="stSidebar"] .stButton > button {
     width: 100%;
-    min-height: 43px;
+    min-height: 36px;
     border-radius: 7px;
     border: none;
     justify-content: flex-start;
     text-align: left;
-    padding: 9px 12px;
-    font-size: 14px;
+    padding: 6px 10px;
+    font-size: 13px;
+    line-height: 1.3;
     box-shadow: none;
 }
 
@@ -227,7 +249,7 @@ h1, h2, h3 {
 
 .page-heading {
     color: #15323B;
-    font-size: 40px;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
     font-weight: 750;
     letter-spacing: -1px;
     line-height: 1.2;
@@ -283,6 +305,12 @@ h1, h2, h3 {
     overflow-wrap: anywhere;
 }
 
+.uc-journey-label { color: #087E79; font-weight: 700; font-size: 0.85rem; letter-spacing: .04em; }
+.uc-journey-intro { color: #15323B; background: #E5F1F0; border-left: 4px solid #087E79; padding: 14px 18px; border-radius: 8px; margin-bottom: 12px; line-height: 1.6; }
+@media (max-width: 640px) {
+    [data-testid="stMainBlockContainer"], .block-container { padding-left: .8rem; padding-right: .8rem; }
+    [data-testid="stMetric"] { min-height: 90px; padding: 14px; }
+}
 </style>
 """, unsafe_allow_html=True)
 
@@ -323,7 +351,7 @@ with st.sidebar:
             AI Discovery Engine
         </div>
         <div class="brand-subtitle">
-            CONSUMER GROWTH INTELLIGENCE · ACADEMIC DEMO
+            CONSUMER GROWTH RESEARCH
         </div>
         """,
         unsafe_allow_html=True
@@ -346,7 +374,7 @@ with st.sidebar:
         )
 
         st.button(
-            "Behavioral Insights / Research Question" if destination == "Behavioral Insights" else destination,
+            {'Overview': 'Overview', 'Behavioral Insights': 'Research Questions', 'Emerging Themes': 'Customer Patterns', 'Customer Segmentation': 'Customer Journey', 'Opportunity Prioritization': 'Growth Opportunities', 'Evidence Explorer': 'Supporting Evidence', 'AI Evaluation': 'Research Reliability', 'Research Gaps & Biases': 'Research Gaps & Next Steps'}[destination],
             key=f"nav_{icon}",
             icon=f":material/{icon}:",
             type=(
@@ -361,90 +389,118 @@ with st.sidebar:
 
     st.divider()
 
-    st.markdown(
-        '<div class="sidebar-label">'
-        'ENGINE CONFIGURATION'
-        '</div>',
-        unsafe_allow_html=True
-    )
+    with st.expander("How the AI works", expanded=False):
+        st.markdown(
+            '<div class="sidebar-label">'
+            'ENGINE CONFIGURATION'
+            '</div>',
+            unsafe_allow_html=True
+        )
 
-    st.markdown("**Extraction model:** GPT-4.1")
-    st.markdown("**Discovery AI:** OpenAI · Research RAG")
-    st.markdown("**Backend:** n8n + Python")
-    st.markdown("**Frontend:** Streamlit")
+        st.markdown("**Extraction model:** GPT-4.1")
+        st.markdown("**Discovery AI:** OpenAI · Research RAG")
+        st.markdown("**Backend:** n8n + Python")
+        st.markdown("**Frontend:** Streamlit")
 
-    st.caption("Research pipeline: V5.2")
-    st.caption("Extraction benchmark: V5.1")
+        st.caption("Research pipeline: V5.2")
+        st.caption("Extraction benchmark: V5.1")
 
-    import os as _engine_os
+        import os as _engine_os
 
-    if _engine_os.environ.get("UC_DISCOVERY_AI_MODE") == "cloud_v8":
+        if _engine_os.environ.get("UC_DISCOVERY_AI_MODE") == "cloud_v8":
 
-        st.caption("Discovery chatbot: V8.0 Cloud")
-        st.caption("Retrieval: Semantic planning + lexical search")
-        st.caption("Access: Public research assistant")
-        st.caption("20 questions per session")
+            st.caption("Discovery chatbot: V8.0 Cloud")
+            st.caption("Retrieval: Semantic planning + lexical search")
+            st.caption("Access: Public research assistant")
+            st.caption("20 questions per session")
 
-        if (
-            _engine_os.environ.get("OPENAI_API_KEY")
-            and _engine_os.environ.get("UPSTASH_REDIS_REST_URL")
-            and _engine_os.environ.get("UPSTASH_REDIS_REST_TOKEN")
-        ):
+            if (
+                _engine_os.environ.get("OPENAI_API_KEY")
+                and _engine_os.environ.get("UPSTASH_REDIS_REST_URL")
+                and _engine_os.environ.get("UPSTASH_REDIS_REST_TOKEN")
+            ):
 
-            st.caption("OpenAI configured · Subject to budget and availability")
-
-        else:
-
-            st.caption("Current mode: Local research fallback")
-
-    elif _engine_os.environ.get("UC_DISCOVERY_AI_MODE") == "local_v7":
-
-        st.caption("Discovery chatbot: V7.6")
-
-        try:
-
-            from ai_engine.flexible_discovery_v7 import (
-                PersistentBudget
-            )
-
-            from decimal import Decimal
-
-            _balance = PersistentBudget().remaining()
-
-            if _balance < Decimal("0.013"):
-
-                st.caption("Current mode: Local research fallback")
-
-            elif not _engine_os.environ.get("OPENAI_API_KEY"):
-
-                st.caption("Current mode: Local research fallback")
+                st.caption("OpenAI configured · Subject to budget and availability")
 
             else:
 
-                st.caption("Current mode: OpenAI available, subject to screening and budget")
+                st.caption("Current mode: Local research fallback")
 
-        except Exception:
+        elif _engine_os.environ.get("UC_DISCOVERY_AI_MODE") == "local_v7":
 
-            st.caption("Live engine status unavailable")
+            st.caption("Discovery chatbot: V7.6")
 
-    elif _engine_os.environ.get("UC_DISCOVERY_AI_MODE") == "local_v5":
+            try:
 
-        st.caption("Discovery chatbot: V5")
-        st.caption("Current mode: Private local research")
+                from ai_engine.flexible_discovery_v7 import (
+                    PersistentBudget
+                )
 
-    else:
+                from decimal import Decimal
 
-        st.caption("Discovery chatbot: Demonstration interface")
-        st.caption("Current mode: Dashboard demonstration")
-        st.caption("Private research chat disabled")
+                _balance = PersistentBudget().remaining()
+
+                if _balance < Decimal("0.013"):
+
+                    st.caption("Current mode: Local research fallback")
+
+                elif not _engine_os.environ.get("OPENAI_API_KEY"):
+
+                    st.caption("Current mode: Local research fallback")
+
+                else:
+
+                    st.caption("Current mode: OpenAI available, subject to screening and budget")
+
+            except Exception:
+
+                st.caption("Live engine status unavailable")
+
+        elif _engine_os.environ.get("UC_DISCOVERY_AI_MODE") == "local_v5":
+
+            st.caption("Discovery chatbot: V5")
+            st.caption("Current mode: Private local research")
+
+        else:
+
+            st.caption("Discovery chatbot: Demonstration interface")
+            st.caption("Current mode: Dashboard demonstration")
+            st.caption("Private research chat disabled")
     st.caption("Unofficial student project; not affiliated with Urban Company.")
     if st.button("Refresh snapshot", icon=":material/refresh:", use_container_width=True):
         st.rerun()
 
-render_page(st.session_state.active_page, reports)
-st.download_button("Download aggregate research summary", json.dumps(reports, indent=2), file_name="UC_Public_Aggregate_Summary.json", mime="application/json")
-st.divider()
-st.caption("Urban Company | AI Discovery Engine · Graduation Project · Unofficial academic prototype · Exploratory Research · n8n + Streamlit")
+if st.session_state.active_page == "Overview":
+    from research_pages.premium_overview import render_premium_overview
+    render_premium_overview(reports, navigate_to)
+elif st.session_state.active_page == "Behavioral Insights":
+    from research_pages.premium_questions import render_premium_questions
+    render_premium_questions(reports)
+elif st.session_state.active_page == "Emerging Themes":
+    from research_pages.premium_patterns import render_premium_patterns
+    render_premium_patterns(reports)
+elif st.session_state.active_page == "Customer Segmentation":
+    from research_pages.premium_journey import render_premium_journey
+    render_premium_journey(reports)
+elif st.session_state.active_page == "Opportunity Prioritization":
+    from research_pages.premium_opportunities import render_premium_opportunities
+    render_premium_opportunities(reports)
+elif st.session_state.active_page == "Evidence Explorer":
+    from research_pages.premium_evidence import render_premium_evidence
+    render_premium_evidence(reports)
+elif st.session_state.active_page == "AI Evaluation":
+    from research_pages.premium_reliability import render_premium_reliability
+    render_premium_reliability(reports)
+elif st.session_state.active_page == "Research Gaps & Biases":
+    from research_pages.premium_gaps import render_premium_gaps
+    render_premium_gaps(reports)
+else:
+    render_journey_header(st.session_state.active_page)
+    render_page(st.session_state.active_page, reports)
+    render_journey_footer(st.session_state.active_page, navigate_to)
+    st.download_button("Download aggregate research summary", json.dumps(reports, indent=2), file_name="UC_Public_Aggregate_Summary.json", mime="application/json")
+    st.divider()
+    st.caption("Urban Company | AI Discovery Engine · Graduation Project · Unofficial academic prototype · Exploratory Research · n8n + Streamlit")
 
 
 # ==================================================
